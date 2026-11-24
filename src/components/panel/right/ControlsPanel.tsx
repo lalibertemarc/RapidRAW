@@ -46,7 +46,7 @@ export default function Controls() {
   const { showContextMenu } = useContextMenu();
   const { isResizingWaveform, onToggleWaveform, setActiveWaveformChannel, handleWaveformResize } =
     useWaveformControls();
-  const { setAdjustments, handleAutoAdjustments, handleLutSelect, setLutPreviewOverride } = useEditorActions();
+  const { setAdjustments, handleAutoAdjustments, handleLutSelect } = useEditorActions();
 
   const appSettings = useSettingsStore((state) => state.appSettings);
 
@@ -308,7 +308,6 @@ export default function Controls() {
                     onToggleTool={handleToggleVisibility}
                     setAdjustments={setAdjustments}
                     handleLutSelect={handleLutSelect}
-                    onLutHover={setLutPreviewOverride}
                     appSettings={appSettings}
                     asShotWhiteBalance={selectedImage.asShotWhiteBalance}
                     isWbPickerActive={isWbPickerActive}

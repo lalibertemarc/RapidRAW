@@ -43,6 +43,7 @@ impl FilenameSettings {
         index: usize,
         total: usize,
         now: DateTime<Local>,
+        copy_number: Option<usize>,
     ) -> String {
         let capture_date = exif_processing::get_creation_date_from_path(source_path);
         let mut context =
@@ -56,7 +57,11 @@ impl FilenameSettings {
             .filename_template
             .as_deref()
             .unwrap_or("{original_filename}_edited");
-        generate_filename_from_template(template, &context)
+        let stem = generate_filename_from_template(template, &context);
+        match copy_number {
+            Some(copy_number) => format!("{}_VC{:02}", stem, copy_number),
+            None => stem,
+        }
     }
 }
 
@@ -68,7 +73,14 @@ pub async fn preview_export_filename(
     naming: FilenameSettings,
 ) -> String {
     let (source_path, sidecar_path) = parse_virtual_path(&path);
-    naming.export_stem(&source_path, &sidecar_path, index, total, Local::now())
+    naming.export_stem(
+        &source_path,
+        &sidecar_path,
+        index,
+        total,
+        Local::now(),
+        path.contains("?vc=").then_some(1),
+    )
 }
 
 pub struct FilenameContext<'a> {
