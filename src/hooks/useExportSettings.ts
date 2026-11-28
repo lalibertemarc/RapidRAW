@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect, useLayoutEffect } from 'react';
 import {
   BorderBasis,
   ConflictAction,
@@ -8,10 +8,16 @@ import {
   ExportPreset,
   FilenameCase,
   TiffBitDepth,
-  WatermarkAnchor,
 } from '../types/export';
+import { useWatermarkStore } from '../store/useWatermarkStore';
+import { watermarkFromPreset, watermarkPresetFields } from '../utils/watermark';
+
+type SessionSettings = Omit<ExportPreset, 'id' | 'name'>;
+
+let sessionSettings: SessionSettings | null = null;
 
 export function useExportSettings() {
+  const [restored] = useState(() => sessionSettings);
   const [fileFormat, setFileFormat] = useState('jpeg');
   const [jpegQuality, setJpegQuality] = useState(90);
   const [tiffBitDepth, setTiffBitDepth] = useState<TiffBitDepth>(16);
@@ -45,17 +51,12 @@ export function useExportSettings() {
   const [customText, setCustomText] = useState('');
   const [filenameCase, setFilenameCase] = useState<FilenameCase>(FilenameCase.AsIs);
   const [presetName, setPresetName] = useState('');
-  const [enableWatermark, setEnableWatermark] = useState(false);
-  const [watermarkPath, setWatermarkPath] = useState<string | null>(null);
-  const [watermarkAnchor, setWatermarkAnchor] = useState<WatermarkAnchor>(WatermarkAnchor.BottomRight);
-  const [watermarkScale, setWatermarkScale] = useState(10);
-  const [watermarkSpacing, setWatermarkSpacing] = useState(5);
-  const [watermarkOpacity, setWatermarkOpacity] = useState(75);
+  const watermark = useWatermarkStore((state) => state.watermark);
   const [destinationType, setDestinationType] = useState<string>('customFolder');
   const [subfolder, setSubfolder] = useState<string>('');
   const [onConflict, setOnConflict] = useState<ConflictAction>(ConflictAction.CreateUnique);
 
-  const handleApplyPreset = useCallback((preset: ExportPreset) => {
+  const handleApplyPreset = useCallback((preset: SessionSettings & Partial<Pick<ExportPreset, 'id' | 'name'>>) => {
     setFileFormat(preset.fileFormat);
     setJpegQuality(preset.jpegQuality);
     setTiffBitDepth(preset.tiffBitDepth ?? 16);
@@ -88,13 +89,8 @@ export function useExportSettings() {
     setSequenceStart(preset.sequenceStart ?? 1);
     setCustomText(preset.customText ?? '');
     setFilenameCase(preset.filenameCase ?? FilenameCase.AsIs);
-    setPresetName(preset.id === '__last_used__' ? (preset.presetName ?? '') : preset.name);
-    setEnableWatermark(preset.enableWatermark);
-    setWatermarkPath(preset.watermarkPath);
-    setWatermarkAnchor(preset.watermarkAnchor as WatermarkAnchor);
-    setWatermarkScale(preset.watermarkScale);
-    setWatermarkSpacing(preset.watermarkSpacing);
-    setWatermarkOpacity(preset.watermarkOpacity);
+    setPresetName(preset.id === '__last_used__' || !preset.name ? (preset.presetName ?? '') : preset.name);
+    useWatermarkStore.getState().setWatermark(watermarkFromPreset(preset));
     setDestinationType(preset.destinationType || 'customFolder');
     setSubfolder(preset.subfolder || '');
     setOnConflict(preset.onConflict ?? ConflictAction.CreateUnique);
@@ -134,12 +130,8 @@ export function useExportSettings() {
       sequenceStart,
       customText,
       filenameCase,
-      enableWatermark,
-      watermarkPath,
-      watermarkAnchor,
-      watermarkScale,
-      watermarkSpacing,
-      watermarkOpacity,
+      presetName,
+      ...watermarkPresetFields(watermark),
       destinationType,
       subfolder,
       onConflict,
@@ -177,19 +169,24 @@ export function useExportSettings() {
       sequenceStart,
       customText,
       filenameCase,
-      enableWatermark,
-      watermarkPath,
-      watermarkAnchor,
-      watermarkScale,
-      watermarkSpacing,
-      watermarkOpacity,
+      presetName,
+      watermark,
       destinationType,
       subfolder,
       onConflict,
     ],
   );
 
+  useLayoutEffect(() => {
+    if (restored) handleApplyPreset({ ...restored, ...watermarkPresetFields(useWatermarkStore.getState().watermark) });
+  }, [restored, handleApplyPreset]);
+
+  useEffect(() => {
+    sessionSettings = currentSettingsObject;
+  }, [currentSettingsObject]);
+
   return {
+    restored: restored !== null,
     fileFormat,
     setFileFormat,
     jpegQuality,
@@ -255,18 +252,7 @@ export function useExportSettings() {
     filenameCase,
     setFilenameCase,
     presetName,
-    enableWatermark,
-    setEnableWatermark,
-    watermarkPath,
-    setWatermarkPath,
-    watermarkAnchor,
-    setWatermarkAnchor,
-    watermarkScale,
-    setWatermarkScale,
-    watermarkSpacing,
-    setWatermarkSpacing,
-    watermarkOpacity,
-    setWatermarkOpacity,
+    watermark,
     destinationType,
     setDestinationType,
     subfolder,
