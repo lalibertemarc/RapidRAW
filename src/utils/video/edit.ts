@@ -40,7 +40,7 @@ import {
   valueAt,
   withEaseOf,
 } from './animation';
-import { isDirectional } from './effectRegistry';
+import { transitionDirection } from './effectRegistry';
 import {
   addKeys,
   channelsOf,
@@ -84,6 +84,7 @@ import {
 import { frameTicks, fromFrame, secondsToTicks, snapTicks, ticksToSeconds, toFrame } from './time';
 import { placementAt, shownQuad } from './tracking';
 import { scaleQuad } from './planar';
+import { SOUND_KEYS, soundChannel, soundKeyOf, soundValue, withSoundValue, zipSound } from './sound';
 
 const MIN_ITEM_FRAMES = 2;
 export const DEFAULT_TRANSITION_SECONDS = 0.5;
@@ -241,6 +242,8 @@ export const tidy = (project: VideoProject) => pruneTracks(separateLinked(normal
 
 const TRANSFORM_KEYS = ['x', 'y', 'scale', 'rotation', 'opacity', 'radius'] as const;
 
+const isAudible = (item: TimelineItem): item is ClipItem | AudioItem => item.type === 'clip' || item.type === 'audio';
+
 type TrackMerge = (
   track: MotionTrack | null | undefined,
   partner: MotionTrack | null | undefined,
@@ -252,7 +255,8 @@ const zipAnimated = <T extends TimelineItem>(
   merge: (value: Animated, partner: Animated) => Animated,
   mergeTrack: TrackMerge = (track) => track,
 ): T => {
-  const next = { ...item } as T & Record<string, unknown>;
+  const next = { ...(isAudible(item) && isAudible(other) ? zipSound(item, other, merge) : item) } as T &
+    Record<string, unknown>;
   if ('transform' in item && 'transform' in other) {
     const transform = { ...item.transform };
     TRANSFORM_KEYS.forEach((key) => {
@@ -474,21 +478,57 @@ const moveMainBlock = (project: VideoProject, block: Array<ClipItem>, start: Tic
   return landOnMain(withoutMain(project, ids), block, index, start, span);
 };
 
-interface MainGap {
+interface TrackGap {
   id: string;
   start: Ticks;
   end: Ticks;
 }
 
-export const mainGaps = (project: VideoProject): Array<MainGap> =>
+const mainGaps = (project: VideoProject): Array<TrackGap> =>
   mainTrack(project).items.flatMap((item) =>
     gapOf(item) > 0 ? [{ id: item.id, start: item.start - gapOf(item), end: item.start }] : [],
   );
 
-export const closeGap = (project: VideoProject, id: string) => tidy(withMainGap(project, id, 0));
+export type TrackAt = Pick<ItemLocation, 'kind' | 'trackIndex' | 'track'>;
 
-export const closeAllGaps = (project: VideoProject) =>
-  tidy(mainGaps(project).reduce((next, gap) => withMainGap(next, gap.id, 0), project));
+const freeGaps = (project: VideoProject, track: VideoTrack | AudioTrack): Array<TrackGap> => {
+  if (track.locked) return [];
+  const anchors = mainLinks(project);
+  let end = 0;
+  return sortByStart(track.items as Array<TimelineItem>).flatMap((item) => {
+    const gap = item.start > end && !anchors.has(item.link) ? [{ id: item.id, start: end, end: item.start }] : [];
+    end = Math.max(end, itemEnd(item));
+    return gap;
+  });
+};
+
+export const trackGaps = (project: VideoProject, { kind, trackIndex, track }: TrackAt) =>
+  isMainTrack(kind, trackIndex) ? mainGaps(project) : freeGaps(project, track);
+
+export const findGap = (project: VideoProject, id: string | null) => {
+  const location = locateItem(project, id);
+  return location ? trackGaps(project, location).find((gap) => gap.id === id) : undefined;
+};
+
+export const closeGap = (project: VideoProject, id: string) => {
+  const location = locateItem(project, id);
+  if (location && onMain(location)) return tidy(withMainGap(project, id, 0));
+  const gap = findGap(project, id);
+  if (!location || !gap) return project;
+  const later = (location.track.items as Array<TimelineItem>).filter((item) => item.start >= gap.end);
+  return sparingLocked(project, (current) =>
+    nudgeItems(
+      current,
+      later.map((item) => item.id),
+      gap.start - gap.end,
+    ),
+  );
+};
+
+export const closeAllGaps = (project: VideoProject, at: TrackAt) =>
+  isMainTrack(at.kind, at.trackIndex)
+    ? tidy(mainGaps(project).reduce((next, gap) => withMainGap(next, gap.id, 0), project))
+    : trackGaps(project, at).reduce((next, gap) => closeGap(next, gap.id), project);
 
 export interface MediaTarget {
   mainIndex?: number;
@@ -805,12 +845,18 @@ const fitTransition = (
 
 export const withTransitionKind = (project: VideoProject, clipId: string, kind: TransitionKind | null) =>
   kind
-    ? fitTransition(project, clipId, (current) => ({
-        kind,
-        duration: current?.duration ?? secondsToTicks(DEFAULT_TRANSITION_SECONDS),
-        ...(isDirectional(kind) ? { direction: current?.direction ?? 'left' } : {}),
-      }))
+    ? fitTransition(project, clipId, (current) => {
+        const direction = transitionDirection(kind, current?.direction);
+        return {
+          kind,
+          duration: current?.duration ?? secondsToTicks(DEFAULT_TRANSITION_SECONDS),
+          ...(direction ? { direction } : {}),
+        };
+      })
     : setTransition(project, clipId, null);
+
+export const applyTransition = (project: VideoProject, clipId: string, transition: Transition | null) =>
+  transition ? fitTransition(project, clipId, () => transition) : setTransition(project, clipId, null);
 
 export const setTransitionDuration = (project: VideoProject, clipId: string, duration: Ticks) =>
   fitTransition(project, clipId, (current) => current && { ...current, duration });
@@ -1823,6 +1869,7 @@ const valueChannels = (item: TimelineItem): Array<[string, Animated]> => [
     ? TRANSFORM_KEYS.map((key): [string, Animated] => [`transform.${key}`, item.transform[key]])
     : []),
   ...('volume' in item ? [['volume', item.volume] as [string, Animated]] : []),
+  ...('volume' in item ? SOUND_KEYS.map((key): [string, Animated] => [soundChannel(key), soundValue(item, key)]) : []),
   ...('opacity' in item ? [['opacity', item.opacity] as [string, Animated]] : []),
   ...((item.type === 'clip' || item.type === 'audio') && isRamped(item)
     ? [[SPEED_CHANNEL, speedOf(item)] as [string, Animated]]
@@ -1836,6 +1883,8 @@ const withValue = (item: TimelineItem, channel: string, map: (value: Animated) =
     return { ...item, transform: { ...item.transform, [transformKey]: map(item.transform[transformKey]) } };
   }
   if (head === 'volume' && 'volume' in item) return { ...item, volume: map(item.volume) };
+  const sound = soundKeyOf(channel);
+  if (sound && 'volume' in item) return withSoundValue(item, sound, map(soundValue(item, sound)));
   if (head === 'opacity' && 'opacity' in item) return { ...item, opacity: map(item.opacity) };
   return item;
 };

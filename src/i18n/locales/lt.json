@@ -152,7 +152,6 @@
       "aiUpscale": "RapidRes 2x",
       "aiUpscaleDetail": "Detalumas",
       "blueYellow": "Mėlyna / Geltona",
-      "capture": "Fiksavimas",
       "centre": "Centras",
       "chromaticAberration": "Chromatinė aberacija",
       "clarity": "Aiškumas",
@@ -245,6 +244,7 @@
       "roundness": "Apvalumas",
       "size": "Dydis",
       "spatial": "Erdvinis",
+      "needsFootage": "Koregavimo sluoksniai neturi gylio. Pridėkite tai prie vaizdo įrašo apačioje.",
       "vignette": "Vinjetė",
       "motionBlurShutter": "Užrakto kampas",
       "analyzingClip": "Analizuojamas klipas",
@@ -426,6 +426,7 @@
       "denoise_many": "Triukšmo slopinimas",
       "denoise_other": "Triukšmo slopinimas",
       "duplicateImage": "Dubliuoti nuotrauką",
+      "duplicateProject": "Dubliuoti projektą",
       "enable": "Įjungti",
       "exportImage_one": "Eksportuoti {{count}} nuotrauką",
       "exportImage_few": "Eksportuoti {{count}} nuotraukas",
@@ -1247,7 +1248,7 @@
       "advanced": "Išplėstiniai",
       "destination": "Paskirtis",
       "fileNaming": "Failų pervadinimas",
-      "fileSettings": "Failų nustatymai",
+      "format": "Formatas",
       "imageSizing": "Nuotraukos dydis",
       "metadata": "Metaduomenys",
       "watermark": "Vandens ženklas"
@@ -1415,12 +1416,9 @@
       "addTagPlaceholder": "Pridėti žymą...",
       "altCullingPreviewHighRes": "Atrankos peržiūra didelės raiškos",
       "altThumbnailLoading": "Miniatiūra įkeliama",
-      "aperture": "Diafragma",
       "cameraSettings": "Kameros nustatymai",
       "colorLabel": "Spalvinė žyma",
       "dimensions": "Matmenys",
-      "focalLength": "Židinio nuotolis",
-      "iso": "ISO",
       "metadata": "Metaduomenys",
       "noMetadataAvailable": "Metaduomenų nėra",
       "none": "Nėra",
@@ -1428,7 +1426,6 @@
       "rateAndLabel": "Įvertinti ir pažymėti",
       "rating": "Įvertinimas",
       "selectImagesToCompare": "Pasirinkite nuotraukas palyginimui",
-      "shutterSpeed": "Išlaikymas",
       "syncZoomAndPan": "Sinchronizuoti mastelį ir slinkimą",
       "tags": "Žymos",
       "toggleFit": "Perjungti 1:1 / Talpinti",
@@ -1581,10 +1578,6 @@
       "imagesCount_other": "{{count}} nuotrauka",
       "immichPlaceholder": "Saugoma Immich — neatsisiųsta",
       "rejected": "Atmesta",
-      "tooltipAperture": "Diafragma",
-      "tooltipFocalLength": "Židinio nuotolis",
-      "tooltipIso": "ISO",
-      "tooltipShutterSpeed": "Išlaikymas",
       "tooltipVirtualCopy": "Virtuali kopija"
     },
     "jobs": {
@@ -1619,6 +1612,13 @@
       "rate": "{{size}}/s",
       "remaining": "liko {{time}}",
       "cancelDownload": "Atšaukti atsisiuntimą"
+    },
+    "opened": {
+      "title": "Atidaryti failai",
+      "skipped_one": "Nepavyko atidaryti {{count}} failo",
+      "skipped_few": "Nepavyko atidaryti {{count}} failų",
+      "skipped_many": "Nepavyko atidaryti {{count}} failo",
+      "skipped_other": "Nepavyko atidaryti {{count}} failų"
     },
     "reject": {
       "deleteConfirm": "Ištrinti atmestas",
@@ -1828,36 +1828,65 @@
     },
     "culling": {
       "actionDelete": "Perkelti į šiukšlinę",
-      "actionRateZero": "Nustatyti 1 žvaigždutės įvertinimą",
+      "actionRateOne": "Nustatyti 1 žvaigždutės įvertinimą",
       "actionReject": "Pažymėti kaip atmestą",
-      "applyButton_one": "Pritaikyti {{count}} nuotraukai",
       "applyButton_few": "Pritaikyti {{count}} nuotraukoms",
       "applyButton_many": "Pritaikyti {{count}} nuotraukų",
+      "applyButton_one": "Pritaikyti {{count}} nuotraukai",
       "applyButton_other": "Pritaikyti {{count}} nuotraukų",
-      "bestImage": "Geriausia nuotrauka",
+      "bestImage": "Geriausia",
+      "blurLevels": {
+        "high": "Pažymi ir šiek tiek minkštas nuotraukas",
+        "low": "Tik aiškiai neryškios nuotraukos",
+        "medium": "Neryškios ir nesufokusuotos nuotraukos"
+      },
       "blurryImagesTab": "Neryškios nuotraukos",
-      "blurThreshold": "Suliejimo slenkstis",
-      "blurThresholdDesc": "Pažymi nuotraukas, kurių ryškumo įvertis žemesnis už slenkstį",
       "cancel": "Atšaukti",
       "close": "Uždaryti",
+      "closedEyesTab": "Užmerktos akys",
       "cullingFailed": "Atranka nepavyko",
       "cullingSuggestions": "Atrankos pasiūlymai",
+      "detectClosedEyes": "Žymėti užmerktas akis",
+      "detectClosedEyesDesc": "Randa nuotraukas, kuriose kas nors sumirksėjo. Naudoja veidų DI modelį, todėl atranka trunka ilgiau.",
       "done": "Atlikta",
-      "duplicatesHeader": "Dublikatai ({{count}})",
-      "duplicatesHeader_one": "Dublikatai ({{count}})",
-      "duplicatesHeader_few": "Dublikatai ({{count}})",
-      "duplicatesHeader_many": "Dublikatai ({{count}})",
-      "duplicatesHeader_other": "Dublikatai ({{count}})",
+      "downloadingModel": "Atsisiunčiamas veidų DI modelis…",
+      "eyesClosed": "Užmerktos akys",
+      "failedNote_few": "{{count}} nuotraukų nepavyko išanalizuoti, jos praleistos.",
+      "failedNote_many": "{{count}} nuotraukos nepavyko išanalizuoti, jos praleistos.",
+      "failedNote_one": "{{count}} nuotraukos nepavyko išanalizuoti, ji praleista.",
+      "failedNote_other": "{{count}} nuotraukų nepavyko išanalizuoti, jos praleistos.",
       "filterBlurry": "Filtruoti neryškias nuotraukas",
-      "groupHeader": "Grupė {{index}}",
+      "filterBlurryDesc": "Randa nuotraukas, kuriose niekas nėra ryšku.",
+      "groupHeader_few": "Grupė {{index}} · {{count}} nuotraukos",
+      "groupHeader_many": "Grupė {{index}} · {{count}} nuotraukos",
+      "groupHeader_one": "Grupė {{index}} · {{count}} nuotrauka",
+      "groupHeader_other": "Grupė {{index}} · {{count}} nuotraukų",
       "groupSimilar": "Grupuoti panašias nuotraukas",
-      "noIssuesDesc": "Visos nuotraukos atrodo unikalios ir ryškios.",
+      "groupSimilarDesc": "Sugrupuoja serijas ir pakartotinius to paties momento kadrus ir išrenka geriausią.",
+      "noIssuesDesc": "Nėra ką tvarkyti: nerasta dublikatų, neryškių nuotraukų ar užmerktų akių.",
       "noIssuesFound": "Problemų nerasta!",
+      "progressCount": "{{current}} iš {{total}}",
+      "protected": "Įvertinta arba atrinkta",
+      "protectedNote": "Atrinktos nuotraukos ir nuotraukos, įvertintos 2 ar daugiau žvaigždučių, niekada nesiūlomos pašalinti.",
       "score": "Įvertis: {{score}}",
+      "selectionHint": "Pritemdytos nuotraukos bus pašalintos. Spustelėkite nuotrauką, kad ją paliktumėte arba pašalintumėte.",
+      "sensitivity": {
+        "high": "Didelis",
+        "low": "Mažas",
+        "medium": "Vidutinis"
+      },
       "sharpness": "Ryškumas: {{sharpness}}",
       "similarGroupsTab": "Panašių nuotraukų grupės",
-      "similarityThreshold": "Panašumo slenkstis",
-      "similarityThresholdDesc": "Žemas slenkstis grupuoja tik tikslius dublikatus, o aukštas – ir artimus kadrus",
+      "similarityLevels": {
+        "high": "Taip pat grupuoja kadrus su nedideliais kadruotės pokyčiais",
+        "low": "Tik beveik identiški kadrai",
+        "medium": "To paties momento kadrai"
+      },
+      "stage": {
+        "analyzing": "Analizuojamos nuotraukos…",
+        "grouping": "Grupuojamos panašios nuotraukos…",
+        "preparing": "Ruošiamas veidų aptikimas…"
+      },
       "startCulling": "Pradėti atranką",
       "starting": "Pradedama...",
       "title": "Atrinkti nuotraukas"
@@ -2106,8 +2135,7 @@
       },
       "title": "Pelės valdymas",
       "zoom": "Mastelio greičio daugiklis",
-      "zoomClick": "Didinti nuotrauką iki 100%",
-      "zoomClickDesc": "Spustelėjus didinti iki 100%",
+      "zoomClick": "Spustelėjus didinti iki 100%",
       "zoomClickInfo": "Spustelėjus nuotrauką ji iškart priartinama iki 100%, kad įvertintumėte ryškumą ir triukšmą. Išjungus, spustelėjimas didina palaipsniui.",
       "zoomDesc": "Kaip greitai drobė keičia mastelį pelės ratuku ar suėmimo gestu."
     },
@@ -2212,14 +2240,8 @@
     "general": {
       "createXmp": "Kurti trūkstamus XMP failus",
       "createXmpDesc": "Sukuria XMP failą nuotraukoms, kurios jo neturi, kad kitos programos matytų įvertinimus, spalvų žymes ir žymas.",
-      "createXmpMissing": "Kurti XMP, jei trūksta",
       "displayEditIcon": "Rodyti redagavimo piktogramą",
       "displayEditIconDesc": "Bibliotekoje pažymi redaguotas nuotraukas piktograma.",
-      "enableFocusMode": "Įjungti susikaupimo režimą",
-      "enableNeutralGreyCanvas": "Įjungti neutraliai pilką foną",
-      "enableOsTitlebar": "Įjungti OS lango antraštę",
-      "enableToolFocusMode": "Įjungti įrankių susikaupimo režimą",
-      "enableXmpSync": "Įjungti XMP sinchronizavimą",
       "focusMode": "Susikaupimo režimas",
       "focusModeDesc": "Atidarius skydelį uždaro kitus.",
       "folderImageCounts": "Nuotraukų skaičius aplankuose",
@@ -2233,7 +2255,6 @@
       "neutralGreyCanvas": "Neutraliai pilka drobė",
       "neutralGreyCanvasDesc": "Rodo nuotraukas ant neutraliai pilko fono spalvoms ir ekspozicijai vertinti, nepriklausomai nuo temos.",
       "poppins": "Poppins",
-      "showImageCounts": "Rodyti nuotraukų skaičių",
       "system": "Sistemos numatytasis",
       "theme": "Tema",
       "themeDesc": "Sąsajos spalvos.",
@@ -2246,8 +2267,7 @@
       "uiScaleDesc": "Nepriklauso nuo sistemos ekrano mastelio. Kompaktiškame režime mažuose ekranuose telpa daugiau.",
       "uiScaleLarge": "Didelis",
       "xmpSync": "XMP metaduomenų sinchronizavimas",
-      "xmpSyncDesc": "Sinchronizuoja įvertinimus, spalvines žymas ir žymas su XMP šalutiniais failais.",
-      "showEditIcon": "Rodyti ant redaguotų miniatiūrų"
+      "xmpSyncDesc": "Sinchronizuoja įvertinimus, spalvines žymas ir žymas su XMP šalutiniais failais."
     },
     "keybinds": {
       "actions": {
@@ -2426,6 +2446,7 @@
           "title": "Be DI (AI-Free)"
         },
         "cloud": {
+          "description": "Su prenumerata generatyvinius pakeitimus vykdo RapidRAW serveriuose. Tie patys rezultatai kaip nuosavame serveryje, be diegimo ir galingos GPU. Kartu paremiate projektą.",
           "signedIn": {
             "active": "Debesijos prenumerata aktyvi",
             "inactive": "Nėra aktyvios prenumeratos",
@@ -2445,24 +2466,22 @@
             "retry": "Bandyti jungtis iš naujo",
             "unsupported": "Prisijungimas prie debesijos šiuo metu pasiekiamas tik kompiuteriuose."
           },
-          "title": "Debesijos paslauga",
-          "tooltip": "Su prenumerata generatyvinius pakeitimus vykdo RapidRAW serveriuose. Tie patys rezultatai kaip nuosavame serveryje, be diegimo ir galingos GPU. Kartu paremiate projektą."
+          "title": "Debesijos paslauga"
         },
         "connector": {
           "address": "DI jungties (AI Connector) adresas",
           "addressDesc": "Veikiančio AI Connector adresas ir prievadas.",
+          "description": "Naudoja jūsų ComfyUI serverį generatyviniams pakeitimams ir individualioms darbo eigoms. Nemokama, bet reikia galingos GPU ir veikiančio ComfyUI.",
           "failed": "Prisijungti nepavyko.",
           "success": "Prisijungta sėkmingai!",
           "test": "Tikrinti",
           "testing": "Tikrinama...",
-          "title": "Savas serveris (RapidRAW AI Connector)",
-          "tooltip": "Naudoja jūsų ComfyUI serverį generatyviniams pakeitimams ir individualioms darbo eigoms. Nemokama, bet reikia galingos GPU ir veikiančio ComfyUI."
+          "title": "Savas serveris (RapidRAW AI Connector)"
         },
         "cpu": {
           "description": "Vykdo kaukes, žymėjimą ir paprastą generatyvinį pakeitimą šiame kompiuteryje.",
           "gpuAcceleration": "GPU spartinimas",
           "gpuAccelerationDesc": "Vykdo triukšmo slopinimą, kaukes, gylio žemėlapius ir žymėjimą vaizdo plokštėje. Išjunkite, jei DI funkcijos stringa ar veikia netinkamai.",
-          "gpuAccelerationLabel": "Naudoti GPU DI modeliams",
           "title": "Integruotas DI"
         },
         "description": "Pasirinkite, kur veikia DI funkcijos.",
@@ -2474,9 +2493,8 @@
         },
         "title": "Generatyvinis DI"
       },
-      "alwaysDecodeRaw": "Visada dekoduoti RAW",
+      "alwaysDecodeRaw": "Visada dekoduoti RAW miniatiūroms",
       "alwaysDecodeRawDesc": "Miniatiūroms dekoduoja RAW failus vietoj įterpto JPEG. Įjunkite, jei miniatiūros skiriasi nuo atidarytos nuotraukos.",
-      "alwaysDecodeRawLabel": "Visada dekoduoti RAW miniatiūroms",
       "backend": "Apdorojimo posistemė (Backend)",
       "backendDesc": "Apdorojimui naudojama grafikos API. Palikite „Auto“, nebent kita išsprendžia strigtis.",
       "backendFallback": "{{failed}} užstrigo paleidžiant šiame GPU, todėl kol kas naudojamas {{using}}.",
@@ -2512,20 +2530,18 @@
         "addCamera": "Pridėti fotoaparatą…",
         "applyToNonRaw": "Taikyti ir ne RAW failams",
         "applyToNonRawDesc": "Įskaitant JPEG, TIFF ir PNG. Fotoaparato JPEG paprastai jau apdoroti, todėl su numatytosiomis reikšmėmis galima persistengti.",
-        "autoLensCorrection": "Automatinė objektyvo korekcija",
         "autoLensCorrectionDesc": "Ištaiso iškraipymą, chromatinę aberaciją ir vinjetavimą pagal objektyvo profilį kiekvienos nuotraukos metaduomenyse.",
         "cameraDefaults": "Numatytosios reikšmės pagal fotoaparatą",
         "cameraDefaultsDesc": "Šių fotoaparatų nuotraukos gauna savo šabloną; kiti fotoaparatai naudoja numatytąjį šabloną.",
         "cameraPresetMissing": "Pasirinktas šablonas ištrintas, todėl šis fotoaparatas naudoja numatytąjį šabloną.",
         "description": "Nustačius numatytąsias reikšmes, RAW miniatiūros atvaizduojamos vietoj įterptų peržiūrų, todėl iš pradžių įkeliamos lėčiau.",
-        "lensCorrection": "Objektyvo korekcija",
+        "lensCorrection": "Automatinė objektyvo korekcija",
         "noCamerasFound": "Atidarytame aplanke kitų fotoaparatų nerasta.",
         "noPreset": "Nėra (neutralu)",
         "preset": "Numatytasis šablonas",
         "presetMissing": "Pasirinktas šablonas ištrintas, todėl neredaguotos nuotraukos naudoja neutralias reikšmes.",
         "removeCamera": "Pašalinti fotoaparatą",
         "sameAsAllCameras": "Kaip visiems fotoaparatams",
-        "scope": "Taikoma",
         "sliderReset": "Slankiklių atstatymas",
         "sliderResetDefaults": "Numatytieji koregavimai",
         "sliderResetDesc": "Reikšmė, į kurią grįžta slankiklis dukart spustelėjus arba greitajame redagavime. Kaukių slankikliai visada atstatomi į neutralią reikšmę.",
@@ -2552,7 +2568,6 @@
         "remove": "Pašalinti",
         "title": "Redaguoti su"
       },
-      "enableLivePreviews": "Įjungti tiesiogines peržiūras",
       "ffmpeg": "FFmpeg",
       "ffmpegDesc": "Dekoduoja ir koduoja vaizdo įrašus bei garsą. RapidRAW turi savo kopiją.",
       "ffmpegBundledDesc": "Vaizdo įrašai naudoja integruotą FFmpeg {{version}}.",
@@ -2574,7 +2589,6 @@
       "images": "Nuotraukos",
       "linuxCompat": "Linux suderinamumo režimas",
       "linuxCompatDesc": "Apeina vaizdo plokštės tvarkyklių klaidas, dėl kurių langas lieka tuščias. Nvidia su X11 tai gauna automatiškai.",
-      "linuxCompatLabel": "Įjungti suderinamumo režimą",
       "livePreviewQuality": "Tiesioginės peržiūros kokybė",
       "livePreviewQualityDesc": "Raiška ir glaudinimas tempiant slankiklius. „Maksimalus našumas“ reaguoja greičiau.",
       "livePreviews": "Tiesioginės interaktyvios peržiūros",
@@ -2585,7 +2599,6 @@
         "dynamic": "Dinaminis",
         "static": "Statinis"
       },
-      "nativeDpi": "Atvaizduoti gimtąja ekrano DPI raiška",
       "preprocessing": {
         "appleRaw9": "Apple RAW 9 variklis",
         "appleRaw9Desc": "Dekoduoja naudojant Apple Core Image, kuris slopina triukšmą Neural Engine, bet veikia lėčiau. Reikia macOS 27 ir palaikomo fotoaparato; kiti failai naudoja integruotą dekoderį.",
@@ -2595,32 +2608,20 @@
         "baselineExposureAmount": "Bazinė reikšmė",
         "baselineExposureAmountDesc": "RAW failams pridedama ekspozicija. „darktable“ naudoja +0.7 EV.",
         "baselineExposureDesc": "Pašviesina RAW failus fiksuota reikšme arba, jei yra, DNG BaselineExposure žymos reikšme.",
+        "captureSharpening": "Fiksavimo ryškinimas",
+        "captureSharpeningDesc": "Atkuria smulkias detales, prarastas dėl objektyvo, jutiklio ir demozaikos RAW failuose.",
         "colorNr": "Bazinis spalvinio triukšmo slopinimas",
         "colorNrDesc": "Pašalina spalvinį triukšmą ankstyvame RAW apdorojimo etape.",
         "defaultNonRawTonemapper": "Numatytasis ne RAW tonų atvaizdavimas",
         "defaultNonRawTonemapperDesc": "Tonų atvaizdavimas visiems ne RAW vaizdams.",
         "defaultRawTonemapper": "Numatytasis RAW tonų atvaizdavimas",
         "defaultRawTonemapperDesc": "Tonų atvaizdavimas visiems RAW failams.",
-        "enableAppleRaw9": "Naudoti Apple RAW 9 RAW failams",
-        "enableBaselineExposure": "Taikyti bazinę ekspoziciją RAW failams",
-        "enableHighlightPreservation": "Kompensuoti šviesių sričių išsaugojimo kameros režimus",
-        "enableHotPixels": "Šalinti karštus ir negyvus pikselius",
-        "enablePreprocessingNonRaws": "Įjungti ne RAW failams",
-        "enableTonemapperOverride": "Įjungti tonų atvaizdavimo nepaisymą",
         "highlightPreservation": "Šviesių sričių išsaugojimo kompensavimas",
         "highlightPreservationDesc": "Atkuria ekspoziciją, sumažintą tokių režimų kaip Fujifilm DR200/DR400 ar Nikon Active D-Lighting.",
         "highlightRecovery": "RAW šviesių sričių atkūrimas",
         "highlightRecoveryDesc": "Valdo, kiek detalių atkuriama iš persišvietusių RAW sričių. Didesnės reikšmės atkuria daugiau, bet gali sukelti violetinius artefaktus.",
         "hotPixels": "Karštų pikselių šalinimas",
         "hotPixelsDesc": "Pataiso karštus, užstrigusius ir negyvus jutiklio pikselius RAW failuose. Keičiami tik pavieniai pikseliai, todėl žvaigždės išlieka.",
-        "linearOptions": {
-          "auto": "Automatinis",
-          "gamma": "Taikyti Gamą",
-          "gamma_skip_calib": "Taikyti Gamą ir praleisti kalibravimą",
-          "skip_calib": "Praleisti kalibravimą"
-        },
-        "linearRaw": "Tiesinis RAW apdorojimas (Linear RAW)",
-        "linearRawDesc": "Ištaiso spalvinius nukrypimus ar rausvą atspalvį kai kuriuose DNG failuose.",
         "title": "Nuotraukos pirminis apdorojimas",
         "tonemapperOptions": {
           "agx": "AgX",
@@ -2660,7 +2661,6 @@
       "wgpuDescAndroid": "Nepasiekiama Android sistemoje.",
       "wgpuDescLinuxExperimental": "Eksperimentinis Linux sistemoje, gali būti nestabilus.",
       "wgpuDescLinuxX11": "Nepasiekiamas X11 aplinkoje.",
-      "wgpuLabel": "Įjungti tiesioginį WGPU atvaizdavimą",
       "workerThreads": "Miniatiūrų apdorojimo gijos",
       "workerThreadsDesc": "Daugiau gijų greičiau įkelia aplankus, bet naudoja daugiau CPU ir RAM.",
       "wgpuDesc": "Piešia peržiūrą tiesiai GPU, o ne per žiniatinklio rodinį, kad tiesioginė peržiūra būtų greitesnė."
@@ -2673,7 +2673,6 @@
       "aiTagging": "DI žymėjimas",
       "aiTaggingDesc": "Žymi nuotraukas vietiniu CLIP modeliu paieškai. Atsisiunčia modelį ir sulėtina aplankų naršymą.",
       "amount": "Kiekis",
-      "automaticAiTagging": "Automatinis DI žymėjimas",
       "clearCustomTooltip": "Išvalyti DI žymų sąrašą",
       "clearShortcutsTooltip": "Išvalyti žymėjimo sparčiuosius pasirinkimus",
       "customList": "Individualus DI žymų sąrašas",
@@ -2847,6 +2846,7 @@
       "importFailed": "Nepavyko importuoti LUT",
       "intensity": "Intensyvumas",
       "label": "LUT",
+      "cameraLut": "Konvertuoja log medžiagą. Pasirinkite ją skiltyje „Kameros Log“.",
       "removeLut": "Pašalinti LUT",
       "select": "Pasirinkti",
       "selectLutFile": "Pasirinkite LUT failą",
@@ -2893,16 +2893,17 @@
         "offline": "Nėra interneto ryšio.",
         "missingFolder": "Aplanko nėra."
       }
+    },
+    "toolbar": {
+      "more": "Daugiau"
     }
   },
   "video": {
     "captions": {
       "add": "Pridėti",
-      "backdrop": "Pagrindas",
       "bold": "Paryškintas",
       "color": "Spalva",
       "delete": "Ištrinti subtitrą",
-      "downloading": "Atsisiunčiamas modelis… {{percent}}%",
       "editText": "Redaguoti tekstą",
       "empty": "Subtitrų dar nėra.",
       "exportSrt": "Eksportuoti SRT",
@@ -2932,7 +2933,31 @@
       "replaceMessage_other": "Bus pakeista {{count}} esamų subtitrų.",
       "replace": "Pakeisti",
       "append": "Pridėti",
-      "files": "Subtitrų failai"
+      "splitAtPlayhead": "Padalyti ties atkūrimo žymekliu",
+      "mergeSelected": "Sujungti pažymėtus",
+      "deleteSelected": "Ištrinti pažymėtus",
+      "selectAll": "Pažymėti visus subtitrus",
+      "copyText": "Kopijuoti tekstą",
+      "textCopied": "Subtitrų tekstas nukopijuotas.",
+      "copyFailed": "Nepavyko nukopijuoti subtitrų teksto.",
+      "deleteAll": "Ištrinti visus subtitrus",
+      "deleteAllConfirm": "Ištrinti viską",
+      "deleteAllMessage": "Visi subtitrai bus ištrinti.",
+      "speech": "Kalba į tekstą",
+      "lengthLabel": "Ilgis",
+      "length": {
+        "lines": "Dvi eilutės",
+        "line": "Viena eilutė",
+        "short": "Trumpi"
+      },
+      "removeFillers": "Šalinti dvejojimo garsus",
+      "removeFillersHint": "Praleidžia dvejojimo garsus, pvz., „eee“ ar „mmm“.",
+      "highlight": "Paryškinti tariamą žodį",
+      "highlightColor": "Paryškinimo spalva",
+      "highlightBold": "Pusjuodis paryškinimas",
+      "transcript": "Nuorašas",
+      "followClips": "Sekti klipus",
+      "stopFollowing": "Nebesekti klipų"
     },
     "clip": {
       "mute": "Nutildyti",
@@ -2976,6 +3001,7 @@
       "exported_few": "Eksportuoti {{count}} vaizdo įrašai",
       "exported_many": "Eksportuota {{count}} vaizdo įrašų",
       "exported_other": "Eksportuota {{count}} vaizdo įrašų",
+      "h264Limit": "H.264 palaiko iki {{size}} px, todėl šis eksportas sumažinamas. Pilnam dydžiui pasirinkite HEVC.",
       "hardwareEncoding": "Kodavimas GPU",
       "mixedNote_one": "{{count}} vaizdo įrašas eksportuojamas atskirai.",
       "mixedNote_few": "{{count}} vaizdo įrašai eksportuojami atskirai.",
@@ -3058,6 +3084,7 @@
       "kbps": "{{value}} kb/s",
       "fps": "{{fps}} fps",
       "originalRate": "Originalas ({{fps}} fps)",
+      "originalSize": "Originalas ({{width}} × {{height}})",
       "proResQuality": {
         "high": "422 HQ",
         "medium": "422",
@@ -3139,8 +3166,14 @@
       "detachAudio": "Atskirti garsą",
       "direction": "Kryptis",
       "directions": {
+        "bright": "Pirmiausia šviesos",
+        "clockwise": "Pagal laikrodžio rodyklę",
+        "counterClockwise": "Prieš laikrodžio rodyklę",
+        "dark": "Pirmiausia šešėliai",
         "down": "Žemyn",
+        "in": "Priartinti",
         "left": "Kairėn",
+        "out": "Nutolinti",
         "right": "Dešinėn",
         "up": "Aukštyn"
       },
@@ -3233,6 +3266,8 @@
       "matteNoSource": "Takelyje virš jo nieko nėra.",
       "frameInterpolation": "Kadrų interpoliacija",
       "cameraLogDetected": "{{name}} (aptikta)",
+      "mixed": "Įvairūs",
+      "detachMuted": "Įjunkite klipo garsą, kad galėtumėte atskirti garsą.",
       "cornerPin": "Kampų prisegimas",
       "views": {
         "video": "Vaizdas",
@@ -3246,7 +3281,14 @@
       "captionCount_one": "Pasirinktas {{count}} subtitras",
       "captionCount_few": "Pasirinkti {{count}} subtitrai",
       "captionCount_many": "Pasirinkta {{count}} subtitro",
-      "captionCount_other": "Pasirinkta {{count}} subtitrų"
+      "captionCount_other": "Pasirinkta {{count}} subtitrų",
+      "codec": "Kodekas",
+      "textCase": {
+        "none": "Originalios raidės",
+        "upper": "Didžiosios raidės",
+        "lower": "Mažosios raidės"
+      },
+      "backdropOpacity": "Pagrindo nepermatomumas"
     },
     "jobs": {
       "cancel": "Atšaukti",
@@ -3278,6 +3320,7 @@
       "deleteAll": "Ištrinti visus raktinius kadrus",
       "allValues": "Visos reikšmės",
       "transform": "Transformacijos raktiniai kadrai",
+      "equalizer": "Ekvalaizerio rakto kadrai",
       "ease": {
         "linear": "Tiesinis",
         "easeIn": "Greitėjimas",
@@ -3313,7 +3356,6 @@
       "aiFollowing": "Seka kiekvieną kadrą.",
       "lost": "Objektas prarastas. Pabandykite sritį su daugiau detalių.",
       "noShape": "Pirmiausia nupieškite formos arba teptuko kaukę.",
-      "title": "Sekti kaukę",
       "aiFollowPartial": "Seka dalį klipo.",
       "mask": "Kaukė",
       "custom": "Pasirinktinė",
@@ -3352,6 +3394,7 @@
       "search": "Ieškoti",
       "insertAtPlayhead": "Įterpti ties atkūrimo galvute",
       "overwriteAtPlayhead": "Perrašyti ties atkūrimo galvute",
+      "revealInTimeline": "Rodyti laiko juostoje",
       "all": "Visi",
       "unused": "Nenaudojami",
       "used": "Naudojama laiko juostoje",
@@ -3441,6 +3484,7 @@
       "name_other": "Įdėtinė seka {{count}}"
     },
     "timeline": {
+      "revealInMedia": "Rodyti projekto medijoje",
       "addTitle": "Pridėti titrą",
       "adjustmentLayer": "Koregavimo sluoksnis",
       "clearRange": "Išvalyti įėjimo ir išėjimo taškus",
@@ -3450,6 +3494,7 @@
       "duplicate": "Dubliuoti",
       "fit": "Talpinti",
       "hideBeats": "Slėpti ritmo dūžius",
+      "hideWaveform": "Slėpti bangos formą",
       "crossfade": "Kryžminis perėjimas",
       "removeCrossfade": "Pašalinti kryžminį perėjimą",
       "hideTrack": "Slėpti takelį",
@@ -3480,6 +3525,7 @@
       "setIn": "Nustatyti įėjimą",
       "setOut": "Nustatyti išėjimą",
       "showBeats": "Rodyti ritmo dūžius",
+      "showWaveform": "Rodyti bangos formą",
       "showTrack": "Rodyti takelį",
       "snapping": "Pritraukimas",
       "solid": "Spalva",
@@ -3505,11 +3551,14 @@
       "dragIn": "Vilkite, kad perkeltumėte įėjimo tašką",
       "dragOut": "Vilkite, kad perkeltumėte išėjimo tašką",
       "collapse": "Suskleisti laiko juostą",
-      "expand": "Išskleisti laiko juostą"
+      "expand": "Išskleisti laiko juostą",
+      "portraitLayout": "Vertikalus išdėstymas"
     },
     "titles": {
       "presets": {
+        "bigBold": "Didelis paryškintas",
         "lowerThird": "Apatinis titras",
+        "minimal": "Minimalus",
         "title": "Titras"
       },
       "text": "Tekstas"
@@ -3527,8 +3576,12 @@
       "probeFailed_other": "Nepavyko nuskaityti {{count}} failų.",
       "aiMasksFailed": "Nepavyko atnaujinti DI kaukių.",
       "reframeFailed": "Nepavyko perkadruoti klipo.",
-      "frameFailed": "Nepavyko parodyti šio kadro.",
-      "needsGpuRenderer": "Vaizdo montažui reikia GPU atvaizdavimo."
+      "frameFailed": "Nepavyko parodyti šio kadro."
+    },
+    "gpuRenderer": {
+      "title": "Vaizdo įrašų redagavimas negalimas",
+      "message": "Vaizdo įrašų redagavimui reikia {{setting}}. Įjunkite tai skiltyje {{settings}} › {{category}} ir paleiskite RapidRAW iš naujo.",
+      "openSettings": "Atidaryti nustatymus"
     },
     "tracking": {
       "backward": "Atgal",
@@ -3564,21 +3617,26 @@
         "fillTip": "Uždengia paviršių ir apkerpa perteklių",
         "fitTip": "Rodo visą sluoksnį paviršiaus viduje",
         "stretchTip": "Ištempia sluoksnį iki paviršiaus kampų"
-      }
+      },
+      "area": "Sritis",
+      "motion": "Judesys",
+      "direction": "Kryptis"
     },
     "transitions": {
       "blur": "Suliejimas",
       "dipToBlack": "Per juodą",
-      "dipToWhite": "Per baltą",
       "dissolve": "Ištirpimas",
-      "iris": "Diafragma",
+      "flash": "Blyksnis",
+      "glitch": "Trikdis",
+      "lumaFade": "Šviesumo perėjimas",
       "none": "Nėra",
       "push": "Išstūmimas",
+      "shake": "Drebėjimas",
       "slide": "Slinkimas",
       "spin": "Sukimasis",
-      "whip": "Greita panorama",
       "wipe": "Nuvalymas",
       "zoom": "Priartinimas",
+      "zoomBlur": "Priartinimo suliejimas",
       "fade": "Išblukimas",
       "pop": "Iššokimas",
       "typewriter": "Rašomoji mašinėlė",
@@ -3650,7 +3708,8 @@
       "noRecent": "Nėra neseniai naudotų projektų",
       "removeFromRecent": "Pašalinti iš naujausių",
       "more": "Daugiau…",
-      "saveAs": "Išsaugoti projektą kaip"
+      "saveAs": "Išsaugoti projektą kaip",
+      "fpsMismatch": "Šio klipo kadrų dažnis {{clip}} fps, projekto {{project}} fps."
     },
     "proxies": {
       "title": "Tarpinės kopijos",
@@ -3687,7 +3746,7 @@
         "custom": "Pasirinktinė"
       },
       "keyColor": "Rakto spalva",
-      "pickColor": "Paimti iš ekrano",
+      "pickColor": "Paimti iš vaizdo",
       "tolerance": "Tolerancija",
       "softness": "Minkštumas",
       "spill": "Spalvos persiliejimas"
@@ -3696,7 +3755,6 @@
       "equalizer": "Ekvalaizeris",
       "enhance": "Pagerinti",
       "off": "Išjungta",
-      "resetEqualizer": "Atstatyti ekvalaizerį",
       "compressorInfo": "Slenkstis {{threshold}} · Santykis {{ratio}}:1"
     },
     "timelapse": {
@@ -3773,6 +3831,17 @@
       "settings": "Projekto nustatymai",
       "tracks": "Redaguoti takelius",
       "project": "Redaguoti projektą"
+    },
+    "thumbnail": {
+      "title": "Miniatiūra",
+      "source": "Šaltinis",
+      "firstClip": "Pirmasis klipas",
+      "frame": "Užfiksuotas kadras",
+      "fromFrame": "Naudoti kadrą kaip miniatiūrą",
+      "chooseImage": "Pasirinkti vaizdą…",
+      "reset": "Atkurti miniatiūrą",
+      "failed": "Nepavyko nustatyti miniatiūros.",
+      "imageFiles": "Vaizdai"
     }
   }
 }

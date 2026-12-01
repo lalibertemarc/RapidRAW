@@ -152,7 +152,6 @@
       "aiUpscale": "RapidRes 2x",
       "aiUpscaleDetail": "Detail",
       "blueYellow": "Blauw/Geel",
-      "capture": "Opname",
       "centre": "Centrum",
       "chromaticAberration": "Chromatische aberratie",
       "clarity": "Lokaal contrast",
@@ -245,6 +244,7 @@
       "roundness": "Rondheid",
       "size": "Grootte",
       "spatial": "Ruimtelijk",
+      "needsFootage": "Aanpassingslagen hebben geen diepte. Voeg dit toe aan de video eronder.",
       "vignette": "Vignet",
       "motionBlurShutter": "Sluiterhoek",
       "analyzingClip": "Clip analyseren",
@@ -404,6 +404,7 @@
       "denoise_one": "Ruis verwijderen",
       "denoise_other": "Ruis verwijderen",
       "duplicateImage": "Afbeelding dupliceren",
+      "duplicateProject": "Project dupliceren",
       "enable": "Inschakelen",
       "exportImage_one": "Afbeelding exporteren",
       "exportImage_other": "{{count}} afbeeldingen exporteren",
@@ -1219,7 +1220,7 @@
       "advanced": "Geavanceerd",
       "destination": "Bestemming",
       "fileNaming": "Bestandsnaamgeving",
-      "fileSettings": "Bestandsinstellingen",
+      "format": "Formaat",
       "imageSizing": "Afbeeldingsgrootte",
       "metadata": "Metadata",
       "watermark": "Watermerk"
@@ -1383,12 +1384,9 @@
       "addTagPlaceholder": "Tag toevoegen...",
       "altCullingPreviewHighRes": "Selectievoorbeeld hoge resolutie",
       "altThumbnailLoading": "Miniatuur laden",
-      "aperture": "Diafragma",
       "cameraSettings": "Camera-instellingen",
       "colorLabel": "Kleurlabel",
       "dimensions": "Afmetingen",
-      "focalLength": "Brandpuntsafstand",
-      "iso": "ISO",
       "metadata": "Metadata",
       "noMetadataAvailable": "Geen metadata beschikbaar",
       "none": "Geen",
@@ -1396,7 +1394,6 @@
       "rateAndLabel": "Beoordelen & labelen",
       "rating": "Beoordeling",
       "selectImagesToCompare": "Selecteer afbeeldingen om te vergelijken",
-      "shutterSpeed": "Sluitertijd",
       "syncZoomAndPan": "Zoom en pan synchroniseren",
       "tags": "Tags",
       "toggleFit": "1:1 / Passend aan/uit",
@@ -1545,10 +1542,6 @@
       "imagesCount_other": "{{count}} afbeeldingen",
       "immichPlaceholder": "Opgeslagen in Immich — niet gedownload",
       "rejected": "Afgewezen",
-      "tooltipAperture": "Diafragma",
-      "tooltipFocalLength": "Brandpuntsafstand",
-      "tooltipIso": "ISO",
-      "tooltipShutterSpeed": "Sluitertijd",
       "tooltipVirtualCopy": "Virtuele kopie"
     },
     "jobs": {
@@ -1579,6 +1572,11 @@
       "rate": "{{size}}/s",
       "remaining": "nog {{time}}",
       "cancelDownload": "Download annuleren"
+    },
+    "opened": {
+      "title": "Geopende bestanden",
+      "skipped_one": "{{count}} bestand kon niet worden geopend",
+      "skipped_other": "{{count}} bestanden konden niet worden geopend"
     },
     "reject": {
       "deleteConfirm": "Afgewezen verwijderen",
@@ -1784,32 +1782,59 @@
     },
     "culling": {
       "actionDelete": "Naar prullenbak verplaatsen",
-      "actionRateZero": "Beoordeling instellen op 1 ster",
+      "actionRateOne": "Beoordeling instellen op 1 ster",
       "actionReject": "Markeren als afgewezen (rood label)",
       "applyButton_one": "Toepassen op {{count}} afbeelding",
       "applyButton_other": "Toepassen op {{count}} afbeeldingen",
-      "bestImage": "Beste afbeelding",
+      "bestImage": "Beste",
+      "blurLevels": {
+        "high": "Markeert ook licht zachte foto's",
+        "low": "Alleen duidelijk onscherpe foto's",
+        "medium": "Onscherpe en onjuist scherpgestelde foto's"
+      },
       "blurryImagesTab": "Onscherpe afbeeldingen",
-      "blurThreshold": "Onscherptedrempel",
-      "blurThresholdDesc": "Markeert afbeeldingen met een scherptewaarde onder de drempel",
       "cancel": "Annuleren",
       "close": "Sluiten",
+      "closedEyesTab": "Gesloten ogen",
       "cullingFailed": "Selectie mislukt",
       "cullingSuggestions": "Selectiesuggesties",
+      "detectClosedEyes": "Gesloten ogen markeren",
+      "detectClosedEyesDesc": "Vindt foto's waarop iemand knipperde. Gebruikt het AI-gezichtsmodel, waardoor het selecteren langer duurt.",
       "done": "Gereed",
-      "duplicatesHeader": "Duplicaten ({{count}})",
-      "duplicatesHeader_one": "Duplicaten ({{count}})",
-      "duplicatesHeader_other": "Duplicaten ({{count}})",
+      "downloadingModel": "AI-gezichtsmodel downloaden…",
+      "eyesClosed": "Ogen gesloten",
+      "failedNote_one": "{{count}} foto kon niet worden geanalyseerd en is overgeslagen.",
+      "failedNote_other": "{{count}} foto's konden niet worden geanalyseerd en zijn overgeslagen.",
       "filterBlurry": "Onscherpe afbeeldingen filteren",
-      "groupHeader": "Groep {{index}}",
+      "filterBlurryDesc": "Vindt foto's waarop niets scherp is.",
+      "groupHeader_one": "Groep {{index}} · {{count}} foto",
+      "groupHeader_other": "Groep {{index}} · {{count}} foto's",
       "groupSimilar": "Vergelijkbare afbeeldingen groeperen",
-      "noIssuesDesc": "Alle afbeeldingen lijken uniek en scherp te zijn.",
+      "groupSimilarDesc": "Groepeert reeksen en herhaalde opnamen van hetzelfde moment en kiest de beste.",
+      "noIssuesDesc": "Niets op te ruimen: geen duplicaten, onscherpe foto's of gesloten ogen gevonden.",
       "noIssuesFound": "Geen problemen gevonden!",
+      "progressCount": "{{current}} van {{total}}",
+      "protected": "Beoordeeld of gekozen",
+      "protectedNote": "Gekozen foto's en foto's met 2 of meer sterren worden nooit voorgesteld om te verwijderen.",
       "score": "Score: {{score}}",
+      "selectionHint": "Vervaagde foto's worden verwijderd. Klik op een foto om die te behouden of te verwijderen.",
+      "sensitivity": {
+        "high": "Hoog",
+        "low": "Laag",
+        "medium": "Gemiddeld"
+      },
       "sharpness": "Scherpte: {{sharpness}}",
       "similarGroupsTab": "Vergelijkbare groepen",
-      "similarityThreshold": "Gelijkheidsdrempel",
-      "similarityThresholdDesc": "Een lage drempel groepeert alleen exacte duplicaten, een hoge ook bijna-duplicaten",
+      "similarityLevels": {
+        "high": "Groepeert ook opnamen met kleine verschillen in kadrering",
+        "low": "Alleen vrijwel identieke opnamen",
+        "medium": "Opnamen van hetzelfde moment"
+      },
+      "stage": {
+        "analyzing": "Foto's analyseren…",
+        "grouping": "Vergelijkbare foto's groeperen…",
+        "preparing": "Gezichtsdetectie voorbereiden…"
+      },
       "startCulling": "Selectie starten",
       "starting": "Starten...",
       "title": "Afbeeldingen selecteren"
@@ -1982,6 +2007,7 @@
         "buttonText": "Knoptekst",
         "cardActive": "Actief item",
         "hover": "Hovermarkering",
+        "menuHover": "Menumarkering",
         "surface": "Oppervlak",
         "textPrimary": "Primaire tekst",
         "textSecondary": "Secundaire tekst"
@@ -2078,8 +2104,7 @@
       },
       "title": "Muisbesturing",
       "zoom": "Zoomsnelheidsmultiplicator",
-      "zoomClick": "Foto zoomen naar 100%",
-      "zoomClickDesc": "Zoomen naar 100% bij klikken",
+      "zoomClick": "Zoomen naar 100% bij klikken",
       "zoomClickInfo": "Klikken op de foto zoomt direct naar 100% om scherpte en ruis te controleren. Als dit uit staat, zoomt klikken geleidelijk in.",
       "zoomDesc": "Hoe snel het canvas zoomt met het scrollwiel of een knijpgebaar."
     },
@@ -2178,14 +2203,8 @@
     "general": {
       "createXmp": "Ontbrekende XMP-bestanden maken",
       "createXmpDesc": "Schrijft een XMP-bestand voor foto's zonder, zodat andere apps je beoordelingen, kleurlabels en tags zien.",
-      "createXmpMissing": "XMP maken indien ontbrekend",
       "displayEditIcon": "Bewerkingspictogram weergeven",
       "displayEditIconDesc": "Markeert bewerkte foto's in de bibliotheek met een pictogram.",
-      "enableFocusMode": "Focusmodus inschakelen",
-      "enableNeutralGreyCanvas": "Neutrale grijze achtergrond inschakelen",
-      "enableOsTitlebar": "OS-titelbalk inschakelen",
-      "enableToolFocusMode": "Toolfocusmodus inschakelen",
-      "enableXmpSync": "XMP-synchronisatie inschakelen",
       "focusMode": "Focusmodus",
       "focusModeDesc": "Sluit andere panelen wanneer je er een opent.",
       "folderImageCounts": "Aantal afbeeldingen in map",
@@ -2199,7 +2218,6 @@
       "neutralGreyCanvas": "Neutraal grijs canvas",
       "neutralGreyCanvasDesc": "Toont foto's op neutraal grijs om kleur en belichting te beoordelen, ongeacht het thema.",
       "poppins": "Poppins",
-      "showImageCounts": "Aantal afbeeldingen weergeven",
       "system": "Systeemstandaard",
       "theme": "Thema",
       "themeDesc": "Kleuren van de interface.",
@@ -2212,8 +2230,7 @@
       "uiScaleDesc": "Los van de schermschaal van het systeem. Compact past meer op kleine schermen.",
       "uiScaleLarge": "Groot",
       "xmpSync": "XMP-metadatasynchronisatie",
-      "xmpSyncDesc": "Synchroniseert beoordelingen, kleurlabels en tags met XMP-sidecarbestanden.",
-      "showEditIcon": "Tonen op bewerkte miniaturen"
+      "xmpSyncDesc": "Synchroniseert beoordelingen, kleurlabels en tags met XMP-sidecarbestanden."
     },
     "keybinds": {
       "actions": {
@@ -2392,6 +2409,7 @@
           "title": "Zonder AI"
         },
         "cloud": {
+          "description": "Voert generatieve bewerkingen uit op RapidRAW-servers, met een abonnement. Dezelfde resultaten als zelfhosting, zonder installatie of krachtige GPU. Het steunt ook het project.",
           "signedIn": {
             "active": "Cloudabonnement actief",
             "inactive": "Geen actief abonnement",
@@ -2411,24 +2429,22 @@
             "retry": "Verbinding opnieuw proberen",
             "unsupported": "Aanmelden bij de cloud is momenteel alleen beschikbaar op desktop."
           },
-          "title": "Cloudservice",
-          "tooltip": "Voert generatieve bewerkingen uit op RapidRAW-servers, met een abonnement. Dezelfde resultaten als zelfhosting, zonder installatie of krachtige GPU. Het steunt ook het project."
+          "title": "Cloudservice"
         },
         "connector": {
           "address": "AI-verbindingsadres",
           "addressDesc": "Adres en poort van je actieve AI Connector.",
+          "description": "Gebruikt je eigen ComfyUI-server voor generatieve bewerkingen en aangepaste workflows. Gratis, maar vereist een krachtige GPU en een actieve ComfyUI.",
           "failed": "Verbinding mislukt.",
           "success": "Verbinding geslaagd!",
           "test": "Testen",
           "testing": "Testen...",
-          "title": "Zelfgehost (RapidRAW AI Connector)",
-          "tooltip": "Gebruikt je eigen ComfyUI-server voor generatieve bewerkingen en aangepaste workflows. Gratis, maar vereist een krachtige GPU en een actieve ComfyUI."
+          "title": "Zelfgehost (RapidRAW AI Connector)"
         },
         "cpu": {
           "description": "Voert maskers, tagging en eenvoudige generatieve vervanging uit op deze computer.",
           "gpuAcceleration": "GPU-versnelling",
           "gpuAccelerationDesc": "Voert ruisonderdrukking, maskers, dieptekaarten en tagging uit op de grafische kaart. Schakel dit uit als AI-functies crashen of er verkeerd uitzien.",
-          "gpuAccelerationLabel": "GPU gebruiken voor AI-modellen",
           "title": "Ingebouwde AI"
         },
         "description": "Kies waar AI-functies worden uitgevoerd.",
@@ -2440,9 +2456,8 @@
         },
         "title": "Generatieve AI"
       },
-      "alwaysDecodeRaw": "RAW altijd decoderen",
+      "alwaysDecodeRaw": "RAW altijd decoderen voor miniaturen",
       "alwaysDecodeRawDesc": "Decodeert RAW-bestanden voor miniaturen in plaats van de ingesloten JPEG te gebruiken. Schakel dit in als miniaturen afwijken van de geopende foto.",
-      "alwaysDecodeRawLabel": "RAW altijd decoderen voor miniaturen",
       "backend": "Verwerkingsbackend",
       "backendDesc": "De grafische API voor verwerking. Laat dit op Automatisch staan, tenzij een andere crashes verhelpt.",
       "backendFallback": "{{failed}} is bij het starten op deze GPU gecrasht, dus voorlopig wordt {{using}} gebruikt.",
@@ -2478,20 +2493,18 @@
         "addCamera": "Camera toevoegen…",
         "applyToNonRaw": "Ook toepassen op niet-RAW-bestanden",
         "applyToNonRawDesc": "Inclusief JPEG, TIFF en PNG. JPEG's uit de camera zijn meestal al bewerkt, dus de standaardwaarden kunnen te veel worden.",
-        "autoLensCorrection": "Automatische lenscorrectie",
         "autoLensCorrectionDesc": "Corrigeert vertekening, chromatische aberratie en vignettering met het lensprofiel uit de metadata van elke foto.",
         "cameraDefaults": "Standaardwaarden per camera",
         "cameraDefaultsDesc": "Foto's van deze camera's krijgen een eigen voorinstelling; andere camera's gebruiken de standaardvoorinstelling.",
         "cameraPresetMissing": "De gekozen voorinstelling is verwijderd, daarom gebruikt deze camera de standaardvoorinstelling.",
         "description": "Met standaardwaarden worden RAW-miniaturen gerenderd in plaats van ingesloten voorbeelden te gebruiken, dus ze laden eerst trager.",
-        "lensCorrection": "Lenscorrectie",
+        "lensCorrection": "Automatische lenscorrectie",
         "noCamerasFound": "Geen andere camera's gevonden in de geopende map.",
         "noPreset": "Geen (neutraal)",
         "preset": "Standaardvoorinstelling",
         "presetMissing": "De gekozen voorinstelling is verwijderd, daarom gebruiken onbewerkte foto's neutrale waarden.",
         "removeCamera": "Camera verwijderen",
         "sameAsAllCameras": "Zelfde als alle camera's",
-        "scope": "Van toepassing op",
         "sliderReset": "Schuifregelaar herstellen",
         "sliderResetDefaults": "Standaardaanpassingen",
         "sliderResetDesc": "Waar een schuifregelaar naar teruggaat bij dubbelklikken of in snelbewerken. Maskerregelaars gaan altijd terug naar neutraal.",
@@ -2518,7 +2531,6 @@
         "remove": "Verwijderen",
         "title": "Bewerken in"
       },
-      "enableLivePreviews": "Live voorbeelden inschakelen",
       "ffmpeg": "FFmpeg",
       "ffmpegDesc": "Decodeert en codeert video en audio. RapidRAW levert een eigen kopie mee.",
       "ffmpegBundledDesc": "Video's gebruiken de ingebouwde FFmpeg {{version}}.",
@@ -2540,7 +2552,6 @@
       "images": "Afbeeldingen",
       "linuxCompat": "Linux-compatibiliteitsmodus",
       "linuxCompatDesc": "Omzeilt fouten in GPU-stuurprogramma's die het venster leeg laten. Nvidia op X11 krijgt dit al automatisch.",
-      "linuxCompatLabel": "Compatibiliteitsmodus inschakelen",
       "livePreviewQuality": "Live-voorbeeldkwaliteit",
       "livePreviewQualityDesc": "Resolutie en compressie tijdens het slepen van schuifregelaars. De bediening reageert sneller.",
       "livePreviews": "Live interactieve voorbeelden",
@@ -2551,7 +2562,6 @@
         "dynamic": "Dynamisch",
         "static": "Vaste resolutie"
       },
-      "nativeDpi": "Renderen op native DPI",
       "preprocessing": {
         "appleRaw9": "Apple RAW 9-engine",
         "appleRaw9Desc": "Decodeert met Apple's Core Image, dat ruis onderdrukt op de Neural Engine maar trager is. Vereist macOS 27 en een ondersteunde camera; andere bestanden gebruiken de ingebouwde decoder.",
@@ -2561,32 +2571,20 @@
         "baselineExposureAmount": "Basiswaarde",
         "baselineExposureAmountDesc": "Belichting die aan RAW-bestanden wordt toegevoegd. darktable gebruikt +0,7 EV.",
         "baselineExposureDesc": "Maakt RAW-bestanden een vaste hoeveelheid lichter, of met de DNG-tag BaselineExposure indien aanwezig.",
+        "captureSharpening": "Opnameverscherping",
+        "captureSharpeningDesc": "Herstelt fijne details die in RAW-bestanden verloren gaan door objectief, sensor en demozaïeken.",
         "colorNr": "Basis kleurruisonderdrukking",
         "colorNrDesc": "Verwijdert kleurruis vroeg in de RAW-pijplijn.",
         "defaultNonRawTonemapper": "Standaard niet-RAW-toonmapping",
         "defaultNonRawTonemapperDesc": "Toonmapping voor alle niet-RAW-afbeeldingen.",
         "defaultRawTonemapper": "Standaard RAW-toonmapping",
         "defaultRawTonemapperDesc": "Toonmapping voor alle RAW-bestanden.",
-        "enableAppleRaw9": "Apple RAW 9 gebruiken voor RAW-bestanden",
-        "enableBaselineExposure": "Basisbelichting toepassen op RAW-bestanden",
-        "enableHighlightPreservation": "Cameramodi voor bescherming van hoge lichten compenseren",
-        "enableHotPixels": "Hete en dode pixels verwijderen",
-        "enablePreprocessingNonRaws": "Inschakelen voor niet-RAW-bestanden",
-        "enableTonemapperOverride": "Toonmappingoverride inschakelen",
         "highlightPreservation": "Compensatie voor bescherming van hoge lichten",
         "highlightPreservationDesc": "Herstelt belichting die is verlaagd door modi zoals Fujifilm DR200/DR400 of Nikon Actieve D-Lighting.",
         "highlightRecovery": "RAW-hooglichtenherstel",
         "highlightRecoveryDesc": "Bepaalt hoeveel detail wordt hersteld van uitgeknipte hooglichten in RAW-bestanden. Hogere waarden herstellen meer detail maar kunnen paarse artefacten introduceren.",
         "hotPixels": "Hete pixels verwijderen",
         "hotPixelsDesc": "Herstelt hete, vastzittende en dode sensorpixels in RAW-bestanden. Alleen geïsoleerde pixels worden vervangen, zodat sterren behouden blijven.",
-        "linearOptions": {
-          "auto": "Automatisch",
-          "gamma": "Gamma toepassen",
-          "gamma_skip_calib": "Gamma toepassen & kalibratie overslaan",
-          "skip_calib": "Kalibratie overslaan"
-        },
-        "linearRaw": "Lineaire RAW-verwerking",
-        "linearRawDesc": "Verhelpt kleurzwemen of een roze tint in sommige DNG-bestanden.",
         "title": "Afbeeldingsvoorverwerking",
         "tonemapperOptions": {
           "agx": "AgX",
@@ -2626,7 +2624,6 @@
       "wgpuDescAndroid": "Niet beschikbaar op Android.",
       "wgpuDescLinuxExperimental": "Experimenteel op Linux en mogelijk instabiel.",
       "wgpuDescLinuxX11": "Niet beschikbaar op X11.",
-      "wgpuLabel": "Directe WGPU-rendering inschakelen",
       "workerThreads": "Miniatuurwerkerthreads",
       "workerThreadsDesc": "Meer threads laden mappen sneller, maar gebruiken meer CPU en RAM.",
       "wgpuDesc": "Tekent het voorbeeld direct op de GPU in plaats van via de webweergave, voor snellere live voorbeelden."
@@ -2639,7 +2636,6 @@
       "aiTagging": "AI-tagging",
       "aiTaggingDesc": "Tagt foto's met een lokaal CLIP-model om te zoeken. Het model wordt gedownload en het bladeren door mappen wordt trager.",
       "amount": "Hoeveelheid",
-      "automaticAiTagging": "Automatische AI-tagging",
       "clearCustomTooltip": "Aangepaste AI-taglijst wissen",
       "clearShortcutsTooltip": "Tagsnelkoppelingen wissen",
       "customList": "Aangepaste AI-taglijst",
@@ -2824,6 +2820,7 @@
       "importFailed": "LUT's importeren mislukt",
       "intensity": "Intensiteit",
       "label": "LUT",
+      "cameraLut": "Zet log-beelden om. Kies hem onder ‘Camera-log’.",
       "removeLut": "LUT verwijderen",
       "select": "Selecteren",
       "selectLutFile": "Selecteer een LUT-bestand",
@@ -2870,16 +2867,17 @@
         "offline": "Geen internetverbinding.",
         "missingFolder": "De map ontbreekt."
       }
+    },
+    "toolbar": {
+      "more": "Meer"
     }
   },
   "video": {
     "captions": {
       "add": "Toevoegen",
-      "backdrop": "Tekstachtergrond",
       "bold": "Vet",
       "color": "Kleur",
       "delete": "Ondertitel verwijderen",
-      "downloading": "Model downloaden… {{percent}}%",
       "editText": "Tekst bewerken",
       "empty": "Nog geen ondertitels.",
       "exportSrt": "SRT exporteren",
@@ -2907,7 +2905,31 @@
       "replaceMessage_other": "De {{count}} bestaande ondertitels worden vervangen.",
       "replace": "Vervangen",
       "append": "Toevoegen",
-      "files": "Ondertitelbestanden"
+      "splitAtPlayhead": "Splitsen bij afspeelkop",
+      "mergeSelected": "Selectie samenvoegen",
+      "deleteSelected": "Selectie verwijderen",
+      "selectAll": "Alle ondertitels selecteren",
+      "copyText": "Tekst kopiëren",
+      "textCopied": "Ondertiteltekst gekopieerd.",
+      "copyFailed": "Kan de ondertiteltekst niet kopiëren.",
+      "deleteAll": "Alle ondertitels verwijderen",
+      "deleteAllConfirm": "Alles verwijderen",
+      "deleteAllMessage": "Alle ondertitels worden verwijderd.",
+      "speech": "Spraak naar tekst",
+      "lengthLabel": "Lengte",
+      "length": {
+        "lines": "Twee regels",
+        "line": "Eén regel",
+        "short": "Kort"
+      },
+      "removeFillers": "Stopwoordjes verwijderen",
+      "removeFillersHint": "Laat aarzelingen zoals ‘eh’ of ‘ehm’ weg.",
+      "highlight": "Gesproken woord markeren",
+      "highlightColor": "Markeerkleur",
+      "highlightBold": "Vette markering",
+      "transcript": "Transcript",
+      "followClips": "Clips volgen",
+      "stopFollowing": "Clips niet meer volgen"
     },
     "clip": {
       "mute": "Dempen",
@@ -2949,6 +2971,7 @@
       "exportVideos": "Video's exporteren",
       "exported_one": "{{count}} video geëxporteerd",
       "exported_other": "{{count}} video's geëxporteerd",
+      "h264Limit": "H.264 gaat tot {{size}} px, dus deze export wordt verkleind. Kies HEVC voor het volledige formaat.",
       "hardwareEncoding": "GPU-codering",
       "mixedNote_one": "{{count}} video wordt apart geëxporteerd.",
       "mixedNote_other": "{{count}} video's worden apart geëxporteerd.",
@@ -3025,6 +3048,7 @@
       "kbps": "{{value}} kbps",
       "fps": "{{fps}} fps",
       "originalRate": "Origineel ({{fps}} fps)",
+      "originalSize": "Origineel ({{width}} × {{height}})",
       "proResQuality": {
         "high": "422 HQ",
         "medium": "422",
@@ -3104,8 +3128,14 @@
       "detachAudio": "Audio loskoppelen",
       "direction": "Richting",
       "directions": {
+        "bright": "Hooglichten eerst",
+        "clockwise": "Met de klok mee",
+        "counterClockwise": "Tegen de klok in",
+        "dark": "Schaduwen eerst",
         "down": "Omlaag",
+        "in": "Inzoomen",
         "left": "Links",
+        "out": "Uitzoomen",
         "right": "Rechts",
         "up": "Omhoog"
       },
@@ -3194,6 +3224,8 @@
       "matteNoSource": "Niets op de track erboven.",
       "frameInterpolation": "Frame-interpolatie",
       "cameraLogDetected": "{{name}} (gedetecteerd)",
+      "mixed": "Gemengd",
+      "detachMuted": "Hef het dempen van de clip op om de audio los te koppelen.",
       "cornerPin": "Hoekpunten",
       "views": {
         "video": "Video",
@@ -3205,7 +3237,14 @@
       "end": "Einde",
       "cornerRadius": "Hoekradius",
       "captionCount_one": "{{count}} ondertitel geselecteerd",
-      "captionCount_other": "{{count}} ondertitels geselecteerd"
+      "captionCount_other": "{{count}} ondertitels geselecteerd",
+      "codec": "Codec",
+      "textCase": {
+        "none": "Origineel",
+        "upper": "Hoofdletters",
+        "lower": "Kleine letters"
+      },
+      "backdropOpacity": "Dekking tekstachtergrond"
     },
     "jobs": {
       "cancel": "Annuleren",
@@ -3237,6 +3276,7 @@
       "deleteAll": "Alle keyframes verwijderen",
       "allValues": "Alle waarden",
       "transform": "Transformatie-keyframes",
+      "equalizer": "Equalizer-keyframes",
       "ease": {
         "linear": "Lineair",
         "easeIn": "Ease-in",
@@ -3272,7 +3312,6 @@
       "aiFollowing": "Volgt elk frame.",
       "lost": "Object kwijt. Probeer een gebied met meer detail.",
       "noShape": "Teken eerst een vorm- of penseelmasker.",
-      "title": "Masker volgen",
       "aiFollowPartial": "Volgt een deel van de clip.",
       "mask": "Masker",
       "custom": "Aangepast",
@@ -3311,6 +3350,7 @@
       "search": "Zoeken",
       "insertAtPlayhead": "Invoegen bij afspeelkop",
       "overwriteAtPlayhead": "Overschrijven bij afspeelkop",
+      "revealInTimeline": "Weergeven in tijdlijn",
       "all": "Alle",
       "unused": "Ongebruikt",
       "used": "Gebruikt in tijdlijn",
@@ -3396,6 +3436,7 @@
       "name_other": "Genest {{count}}"
     },
     "timeline": {
+      "revealInMedia": "Weergeven in projectmedia",
       "addTitle": "Titel toevoegen",
       "adjustmentLayer": "Aanpassingslaag",
       "clearRange": "In- en uit-punt wissen",
@@ -3405,6 +3446,7 @@
       "duplicate": "Dupliceren",
       "fit": "Passend maken",
       "hideBeats": "Beats verbergen",
+      "hideWaveform": "Golfvorm verbergen",
       "crossfade": "Crossfade",
       "removeCrossfade": "Crossfade verwijderen",
       "hideTrack": "Track verbergen",
@@ -3435,6 +3477,7 @@
       "setIn": "In-punt instellen",
       "setOut": "Uit-punt instellen",
       "showBeats": "Beats tonen",
+      "showWaveform": "Golfvorm tonen",
       "showTrack": "Track tonen",
       "snapping": "Magnetisch uitlijnen",
       "solid": "Kleurvlak",
@@ -3460,11 +3503,14 @@
       "dragIn": "Sleep om het in-punt te verplaatsen",
       "dragOut": "Sleep om het uit-punt te verplaatsen",
       "collapse": "Tijdlijn inklappen",
-      "expand": "Tijdlijn uitklappen"
+      "expand": "Tijdlijn uitklappen",
+      "portraitLayout": "Staande indeling"
     },
     "titles": {
       "presets": {
+        "bigBold": "Groot en vet",
         "lowerThird": "Lower third",
+        "minimal": "Minimaal",
         "title": "Titel"
       },
       "text": "Tekst"
@@ -3480,8 +3526,12 @@
       "probeFailed_other": "Kon {{count}} bestanden niet lezen.",
       "aiMasksFailed": "Kon de AI-maskers niet bijwerken.",
       "reframeFailed": "Kon de clip niet herkaderen.",
-      "frameFailed": "Kon dit frame niet tonen.",
-      "needsGpuRenderer": "Videobewerking vereist de GPU-renderer."
+      "frameFailed": "Kon dit frame niet tonen."
+    },
+    "gpuRenderer": {
+      "title": "Videobewerking niet beschikbaar",
+      "message": "Videobewerking vereist {{setting}}. Schakel het in via {{settings}} › {{category}} en start RapidRAW opnieuw.",
+      "openSettings": "Instellingen openen"
     },
     "tracking": {
       "backward": "Achteruit",
@@ -3517,21 +3567,26 @@
         "fillTip": "Bedekt het vlak en snijdt af wat uitsteekt",
         "fitTip": "Toont de hele laag binnen het vlak",
         "stretchTip": "Rekt de laag uit naar de hoeken van het vlak"
-      }
+      },
+      "area": "Gebied",
+      "motion": "Beweging",
+      "direction": "Richting"
     },
     "transitions": {
       "blur": "Vervagen",
       "dipToBlack": "Naar zwart",
-      "dipToWhite": "Naar wit",
       "dissolve": "Overvloeien",
-      "iris": "Iris",
+      "flash": "Flits",
+      "glitch": "Glitch",
+      "lumaFade": "Luma-overgang",
       "none": "Geen",
       "push": "Duwen",
+      "shake": "Schok",
       "slide": "Schuiven",
       "spin": "Draaien",
-      "whip": "Snelle pan",
       "wipe": "Vegen",
       "zoom": "Zoom",
+      "zoomBlur": "Zoomvervaging",
       "fade": "Fade",
       "pop": "Pop",
       "typewriter": "Typemachine",
@@ -3601,7 +3656,8 @@
       "noRecent": "Geen recente projecten",
       "removeFromRecent": "Verwijderen uit recente projecten",
       "more": "Meer…",
-      "saveAs": "Project opslaan als"
+      "saveAs": "Project opslaan als",
+      "fpsMismatch": "Deze clip is {{clip}} fps, het project {{project}} fps."
     },
     "proxies": {
       "title": "Proxy's",
@@ -3634,7 +3690,7 @@
         "custom": "Aangepast"
       },
       "keyColor": "Keykleur",
-      "pickColor": "Kiezen van scherm",
+      "pickColor": "Kiezen uit afbeelding",
       "tolerance": "Tolerantie",
       "softness": "Zachtheid",
       "spill": "Spill"
@@ -3643,7 +3699,6 @@
       "equalizer": "Equalizer",
       "enhance": "Verbeteren",
       "off": "Uit",
-      "resetEqualizer": "Equalizer herstellen",
       "compressorInfo": "Drempel {{threshold}} · Ratio {{ratio}}:1"
     },
     "timelapse": {
@@ -3706,6 +3761,17 @@
       "settings": "Projectinstellingen",
       "tracks": "Tracks bewerken",
       "project": "Project bewerken"
+    },
+    "thumbnail": {
+      "title": "Miniatuur",
+      "source": "Bron",
+      "firstClip": "Eerste clip",
+      "frame": "Vastgelegd frame",
+      "fromFrame": "Frame als miniatuur gebruiken",
+      "chooseImage": "Afbeelding kiezen…",
+      "reset": "Miniatuur herstellen",
+      "failed": "Kan de miniatuur niet instellen.",
+      "imageFiles": "Afbeeldingen"
     }
   }
 }

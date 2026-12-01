@@ -67,10 +67,18 @@ fn decoder_info(bytes: &[u8]) -> Result<Value, String> {
         .raw_image(&source, &RawDecodeParams::default(), true)
         .map_err(|e| e.to_string())?;
     let color_matrix: BTreeMap<String, &Vec<f32>> = raw
-        .color_matrix
-        .iter()
-        .map(|(illuminant, matrix)| (format!("{:?}", illuminant), matrix))
-        .collect();
+        .as_shot_camera_profile()
+        .map(|profile| {
+            profile
+                .slots()
+                .filter_map(|slot| {
+                    profile.color_matrix[slot]
+                        .as_ref()
+                        .map(|matrix| (format!("{:?}", profile.illuminant(slot)), matrix))
+                })
+                .collect()
+        })
+        .unwrap_or_default();
     let dng_tags: BTreeMap<String, String> = raw
         .dng_tags
         .iter()

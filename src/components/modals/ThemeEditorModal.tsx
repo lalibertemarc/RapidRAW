@@ -5,7 +5,7 @@ import { AlertTriangle, ChevronDown, ClipboardCopy, ClipboardPaste, Trash2 } fro
 import clsx from 'clsx';
 import { toast } from 'react-toastify';
 import Button from '../ui/Button';
-import ColorField, { normalizeHexColor, useParsedTextField } from '../ui/ColorField';
+import ColorField from '../ui/ColorField';
 import ConfirmModal from './ConfirmModal';
 import Dropdown from '../ui/Dropdown';
 import Input from '../ui/Input';
@@ -36,18 +36,7 @@ interface ThemeEditorModalProps {
   onSave(theme: CustomTheme): void;
 }
 
-interface ThemeColorFieldProps {
-  label: string;
-  onChange(color: string): void;
-  value: string;
-}
-
 const MIN_TEXT_CONTRAST = 4.5;
-
-function ThemeColorField({ label, onChange, value }: ThemeColorFieldProps) {
-  const field = useParsedTextField(value, onChange, normalizeHexColor);
-  return <ColorField color={value} disabled={false} field={field} label={label} onColorChange={onChange} />;
-}
 
 function ContrastBadge({ background, foreground, label }: { background: string; foreground: string; label: string }) {
   const { t } = useTranslation();
@@ -132,6 +121,7 @@ export default function ThemeEditorModal({
     '--app-accent': t('modals.themeEditor.tokens.accent'),
     '--app-border-color': t('modals.themeEditor.tokens.border'),
     '--app-hover-color': t('modals.themeEditor.tokens.hover'),
+    '--app-menu-hover': t('modals.themeEditor.tokens.menuHover'),
   };
 
   const handleStartFrom = (id: string) => {
@@ -254,17 +244,17 @@ export default function ThemeEditorModal({
                 {t('modals.themeEditor.basicsDesc')}
               </Text>
               <div className="grid grid-cols-3 gap-3">
-                <ThemeColorField
+                <ColorField
                   label={t('modals.themeEditor.background')}
                   onChange={(value) => handleSeedChange('background', value)}
                   value={seed.background}
                 />
-                <ThemeColorField
+                <ColorField
                   label={t('modals.themeEditor.text')}
                   onChange={(value) => handleSeedChange('text', value)}
                   value={seed.text}
                 />
-                <ThemeColorField
+                <ColorField
                   label={t('modals.themeEditor.tokens.accent')}
                   onChange={(value) => handleSeedChange('accent', value)}
                   value={seed.accent}
@@ -298,7 +288,7 @@ export default function ThemeEditorModal({
               {isAdvancedOpen && (
                 <div className="grid grid-cols-2 gap-3 mt-3">
                   {THEME_TOKENS.map((token) => (
-                    <ThemeColorField
+                    <ColorField
                       key={token}
                       label={tokenLabels[token]}
                       onChange={(value) => handleTokenChange(token, value)}

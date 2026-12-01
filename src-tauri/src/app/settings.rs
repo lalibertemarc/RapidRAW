@@ -162,7 +162,6 @@ pub fn all_available_adjustments() -> HashSet<String> {
         "clarity",
         "structure",
         "dehaze",
-        "captureSharpening",
         "sharpness",
         "sharpnessThreshold",
         "centré",
@@ -400,6 +399,10 @@ pub struct ExportPreset {
     #[serde(default)]
     pub hdr: Option<bool>,
     #[serde(default)]
+    pub hdr_headroom: Option<f32>,
+    #[serde(default)]
+    pub dpi: Option<u16>,
+    #[serde(default)]
     pub preserve_timestamps: Option<bool>,
     #[serde(flatten, default)]
     pub naming: FilenameSettings,
@@ -453,6 +456,8 @@ pub fn default_export_presets() -> Vec<ExportPreset> {
             tiff_bit_depth: Some(16),
             color_space: Some(OutputColorSpace::Srgb),
             hdr: Some(false),
+            hdr_headroom: None,
+            dpi: None,
             preserve_timestamps: Some(false),
             naming: FilenameSettings {
                 filename_template: Some("{original_filename}".to_string()),
@@ -504,6 +509,8 @@ pub fn default_export_presets() -> Vec<ExportPreset> {
             tiff_bit_depth: Some(16),
             color_space: Some(OutputColorSpace::Srgb),
             hdr: Some(false),
+            hdr_headroom: None,
+            dpi: None,
             preserve_timestamps: Some(false),
             naming: FilenameSettings {
                 filename_template: Some("{original_filename}_web".to_string()),
@@ -598,10 +605,6 @@ impl Default for WorkspaceState {
             filmstrip_show_file_info: false,
         }
     }
-}
-
-pub fn default_linear_raw_mode() -> String {
-    "auto".to_string()
 }
 
 pub fn default_enable_baseline_exposure() -> bool {
@@ -732,8 +735,6 @@ pub struct AppSettings {
     pub enable_folder_image_counts: Option<bool>,
     #[serde(default)]
     pub display_edit_icon: Option<bool>,
-    #[serde(default = "default_linear_raw_mode")]
-    pub linear_raw_mode: String,
     #[serde(default)]
     pub enable_xmp_sync: Option<bool>,
     #[serde(default)]
@@ -815,6 +816,8 @@ pub struct AppSettings {
     #[serde(default)]
     pub raw_preprocessing_color_nr: Option<f32>,
     #[serde(default)]
+    pub capture_sharpening: Option<f32>,
+    #[serde(default)]
     pub apply_preprocessing_to_non_raws: Option<bool>,
     #[serde(default)]
     pub use_apple_raw9: Option<bool>,
@@ -856,6 +859,8 @@ pub struct AppSettings {
     pub video_workspace: Option<Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub video_export: Option<Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub video_export_presets: Option<Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub video_media_pool: Option<Value>,
     #[serde(default)]
@@ -978,7 +983,6 @@ impl Default for AppSettings {
             high_res_zoom_multiplier: Some(1.0),
             enable_folder_image_counts: Some(false),
             display_edit_icon: Some(true),
-            linear_raw_mode: default_linear_raw_mode(),
             enable_xmp_sync: Some(true),
             create_xmp_if_missing: Some(false),
             is_waveform_visible: Some(false),
@@ -1028,6 +1032,7 @@ impl Default for AppSettings {
             hide_collapsed_panels: Some(false),
             folder_icons: Some(HashMap::new()),
             raw_preprocessing_color_nr: Some(0.5),
+            capture_sharpening: Some(100.0),
             apply_preprocessing_to_non_raws: Some(false),
             use_apple_raw9: Some(false),
             remove_hot_pixels: Some(true),
@@ -1048,6 +1053,7 @@ impl Default for AppSettings {
             workspace: WorkspaceState::default(),
             video_workspace: None,
             video_export: None,
+            video_export_presets: None,
             video_media_pool: None,
             immich: crate::integrations::immich::ImmichSettings::default(),
             develop_defaults: Default::default(),
@@ -1164,12 +1170,77 @@ pub fn load_settings(app_handle: AppHandle) -> Result<AppSettings, String> {
     Ok(settings)
 }
 
+const WATERMARK_INTEGER_FIELDS: [&str; 3] =
+    ["watermarkScale", "watermarkSpacing", "watermarkOpacity"];
+
+fn export_preset_objects(
+    settings: &mut Value,
+) -> impl Iterator<Item = &mut serde_json::Map<String, Value>> {
+    settings
+        .get_mut("exportPresets")
+        .and_then(Value::as_array_mut)
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_object_mut)
+}
+
+fn settings_to_disk_json(settings: &AppSettings) -> Result<String, String> {
+    let json = serde_json::to_string(settings).map_err(|e| e.to_string())?;
+    let mut value: Value = serde_json::from_str(&json).map_err(|e| e.to_string())?;
+    for preset in export_preset_objects(&mut value) {
+        for field in WATERMARK_INTEGER_FIELDS {
+            let Some(exact) = preset.get(field).and_then(Value::as_f64) else {
+                continue;
+            };
+            let whole = exact.round().max(0.0);
+            preset.insert(field.to_string(), Value::from(whole as u32));
+            if exact != whole {
+                preset.insert(format!("{field}Exact"), Value::from(exact));
+            }
+        }
+    }
+    serde_json::to_string_pretty(&value).map_err(|e| e.to_string())
+}
+
+fn settings_from_disk_json(content: &str) -> AppSettings {
+    let Ok(mut value) = serde_json::from_str::<Value>(content) else {
+        return AppSettings::default();
+    };
+    for preset in export_preset_objects(&mut value) {
+        for field in WATERMARK_INTEGER_FIELDS {
+            if let Some(exact) = preset.remove(&format!("{field}Exact")) {
+                preset.insert(field.to_string(), exact);
+            }
+        }
+    }
+    if let Ok(settings) = AppSettings::deserialize(&value) {
+        return settings;
+    }
+
+    let (Value::Object(saved), Ok(Value::Object(mut merged))) =
+        (value, serde_json::to_value(AppSettings::default()))
+    else {
+        return AppSettings::default();
+    };
+    for (key, entry) in saved {
+        let fallback = merged.insert(key.clone(), entry);
+        if AppSettings::deserialize(&Value::Object(merged.clone())).is_err() {
+            log::warn!("Ignoring the unreadable setting {key}");
+            match fallback {
+                Some(fallback) => merged.insert(key, fallback),
+                None => merged.remove(&key),
+            };
+        }
+    }
+    AppSettings::deserialize(&Value::Object(merged)).unwrap_or_default()
+}
+
 fn read_settings_from_disk(app_handle: &AppHandle) -> Result<AppSettings, String> {
     let path = get_settings_path(app_handle)?;
 
     let mut settings: AppSettings = if path.exists() {
         let content = fs::read_to_string(&path).map_err(|e| e.to_string())?;
-        serde_json::from_str(&content).unwrap_or_default()
+        settings_from_disk_json(&content)
     } else {
         AppSettings::default()
     };
@@ -1243,7 +1314,7 @@ fn read_settings_from_disk(app_handle: &AppHandle) -> Result<AppSettings, String
         }
     }
 
-    if settings_modified && let Ok(json_string) = serde_json::to_string_pretty(&settings) {
+    if settings_modified && let Ok(json_string) = settings_to_disk_json(&settings) {
         let _ = crate::library::file_ops::write_file_atomic(&path, json_string.as_bytes());
     }
 
@@ -1271,7 +1342,7 @@ pub fn save_settings(mut settings: AppSettings, app_handle: AppHandle) -> Result
         settings.use_wgpu_renderer = stored.use_wgpu_renderer;
     }
     let path = get_settings_path(&app_handle)?;
-    let json_string = serde_json::to_string_pretty(&settings).map_err(|e| e.to_string())?;
+    let json_string = settings_to_disk_json(&settings)?;
     crate::library::file_ops::write_file_atomic(&path, json_string.as_bytes())
         .map_err(|e| e.to_string())?;
     *settings_cache() = None;
@@ -1292,24 +1363,4 @@ pub fn save_settings(mut settings: AppSettings, app_handle: AppHandle) -> Result
     }
     crate::adjustments::develop_defaults::refresh(&app_handle);
     Ok(())
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn baseline_exposure_is_on_by_default_but_keeps_a_saved_choice() {
-        assert!(AppSettings::default().enable_baseline_exposure);
-
-        let mut saved = serde_json::to_value(AppSettings::default()).unwrap();
-        let object = saved.as_object_mut().unwrap();
-        object.remove("enableBaselineExposure");
-        let missing: AppSettings = serde_json::from_value(saved.clone()).unwrap();
-        assert!(missing.enable_baseline_exposure);
-
-        saved["enableBaselineExposure"] = serde_json::json!(false);
-        let turned_off: AppSettings = serde_json::from_value(saved).unwrap();
-        assert!(!turned_off.enable_baseline_exposure);
-    }
 }

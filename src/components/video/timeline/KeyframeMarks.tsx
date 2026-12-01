@@ -31,12 +31,14 @@ import {
   keyframeMarks,
   lookChannelPath,
   removeKeyframes,
+  SPEED_CHANNEL,
   trackedSpans,
 } from '../../../utils/video/edit';
 import { lookOf } from '../../../utils/video/model';
 import { lookValueLabel } from '../../../utils/video/lookLabels';
 import { formatTimecode, secondsToTicks, snapTicks, ticksToSeconds } from '../../../utils/video/time';
 import { easeOptions } from '../inspector/CurveEditor';
+import { revealInspectorSection } from '../inspector/InspectorControls';
 import { dragStarted, usePointerDrag } from './gestures';
 
 const VALUE_LABELS: Record<string, ParseKeys> = {
@@ -49,6 +51,13 @@ const VALUE_LABELS: Record<string, ParseKeys> = {
   volume: 'video.inspector.volume',
   opacity: 'video.inspector.opacity',
   speed: 'video.inspector.speed',
+  'eq.low': 'video.inspector.eq.low',
+  'eq.mid': 'video.inspector.eq.mid',
+  'eq.high': 'video.inspector.eq.high',
+  lowCut: 'video.inspector.lowCut',
+  highCut: 'video.inspector.highCut',
+  compress: 'video.inspector.compress',
+  denoise: 'video.inspector.denoise',
 };
 
 export const channelLabel = (t: TFunction, project: VideoProject, item: TimelineItem, channel: string) => {
@@ -164,6 +173,7 @@ export default function KeyframeMarks({ item, pps }: { item: TimelineItem; pps: 
     const editCurve = () => {
       selectKeyframe({ itemId: item.id, time: mark.time });
       useUIStore.getState().setPanel(Panel.Inspector);
+      revealInspectorSection(mark.keys.every((key) => key.channel === SPEED_CHANNEL) ? 'timing' : 'keyframe');
     };
     const ease = (preset: Parameters<typeof easeKeyframes>[3]) =>
       editProject((next) =>

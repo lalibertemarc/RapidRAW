@@ -31,6 +31,7 @@ import {
 } from './ItemSections';
 import { StabilizeSection, TrackingSection } from './MotionSections';
 import KeyframeSection from './KeyframeSection';
+import { useInspectorReveal } from './InspectorControls';
 import TimelapseSection from './TimelapseSection';
 import AudioSections from './AudioSections';
 import { KenBurnsSection, SelectionInspector } from './MontageSections';
@@ -38,7 +39,7 @@ import { proxyLabel } from '../mediaPool/proxyStatus';
 import { PanelNotice } from '../LookPanelFrame';
 import { ItemChip } from '../ItemChip';
 import { itemIcon, lookItemName } from '../../../utils/video/items';
-import CaptionInspector from '../CaptionInspector';
+import CaptionInspector, { CaptionSelectionInspector } from '../CaptionInspector';
 
 type ClipView = 'video' | 'audio';
 
@@ -89,6 +90,11 @@ function ClipInspector({
     rememberedView = next;
     setView(next);
   };
+
+  const reveal = useInspectorReveal();
+  useEffect(() => {
+    if (reveal && view === 'audio') changeView('video');
+  }, [reveal]);
 
   return (
     <>
@@ -228,7 +234,7 @@ export default function InspectorPanel() {
                 chip: (
                   <ItemChip icon={Captions} label={t('video.inspector.captionCount', { count: captions.length })} />
                 ),
-                body: null,
+                body: <CaptionSelectionInspector ids={captions.map(({ id }) => id)} />,
               }
             : null;
 

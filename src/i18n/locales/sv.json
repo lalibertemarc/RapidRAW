@@ -152,7 +152,6 @@
       "aiUpscale": "RapidRes 2x",
       "aiUpscaleDetail": "Detalj",
       "blueYellow": "Blå/gul",
-      "capture": "Fångst",
       "centre": "Centré",
       "chromaticAberration": "Kromatisk aberration",
       "clarity": "Klarhet",
@@ -245,6 +244,7 @@
       "roundness": "Rundhet",
       "size": "Storlek",
       "spatial": "Rumsligt",
+      "needsFootage": "Justeringslager har inget djup. Lägg till det på videon under i stället.",
       "vignette": "Vinjettering",
       "motionBlurShutter": "Slutarvinkel",
       "analyzingClip": "Analyserar klipp",
@@ -404,6 +404,7 @@
       "denoise_one": "Reducera brus",
       "denoise_other": "Reducera brus",
       "duplicateImage": "Duplicera bild",
+      "duplicateProject": "Duplicera projekt",
       "enable": "Aktivera",
       "exportImage_one": "Exportera bild",
       "exportImage_other": "Exportera {{count}} bilder",
@@ -1149,7 +1150,7 @@
       "advanced": "Avancerat",
       "destination": "Mål",
       "fileNaming": "Filnamngivning",
-      "fileSettings": "Filinställningar",
+      "format": "Format",
       "imageSizing": "Bildstorlek",
       "metadata": "Metadata",
       "watermark": "Vattenstämpel"
@@ -1313,12 +1314,9 @@
       "addTagPlaceholder": "Lägg till tagg…",
       "altCullingPreviewHighRes": "Högupplöst förhandsvisning för bildurval",
       "altThumbnailLoading": "Miniatyrbild läses in",
-      "aperture": "Bländare",
       "cameraSettings": "Kamerainställningar",
       "colorLabel": "Färgetikett",
       "dimensions": "Mått",
-      "focalLength": "Brännvidd",
-      "iso": "ISO",
       "metadata": "Metadata",
       "noMetadataAvailable": "Inga metadata tillgängliga",
       "none": "Ingen",
@@ -1326,7 +1324,6 @@
       "rateAndLabel": "Betygsätt och märk",
       "rating": "Betyg",
       "selectImagesToCompare": "Välj bilder att jämföra",
-      "shutterSpeed": "Slutartid",
       "syncZoomAndPan": "Synkronisera zoom och panorering",
       "tags": "Taggar",
       "toggleFit": "Växla mellan 1:1 och anpassad storlek",
@@ -1475,10 +1472,6 @@
       "imagesCount_other": "{{count}} bilder",
       "immichPlaceholder": "Lagrad i Immich – inte hämtad",
       "rejected": "Bortvald",
-      "tooltipAperture": "Bländare",
-      "tooltipFocalLength": "Brännvidd",
-      "tooltipIso": "ISO",
-      "tooltipShutterSpeed": "Slutartid",
       "tooltipVirtualCopy": "Virtuell kopia"
     },
     "jobs": {
@@ -1509,6 +1502,11 @@
       "rate": "{{size}}/s",
       "remaining": "{{time}} kvar",
       "cancelDownload": "Avbryt hämtning"
+    },
+    "opened": {
+      "title": "Öppnade filer",
+      "skipped_one": "{{count}} fil kunde inte öppnas",
+      "skipped_other": "{{count}} filer kunde inte öppnas"
     },
     "reject": {
       "deleteConfirm": "Radera bortvalda",
@@ -1714,32 +1712,59 @@
     },
     "culling": {
       "actionDelete": "Flytta till papperskorgen",
-      "actionRateZero": "Sätt betyget till 1 stjärna",
+      "actionRateOne": "Sätt betyget till 1 stjärna",
       "actionReject": "Markera som bortvald",
       "applyButton_one": "Tillämpa på {{count}} bild",
       "applyButton_other": "Tillämpa på {{count}} bilder",
-      "bestImage": "Bästa bilden",
+      "bestImage": "Bästa",
+      "blurLevels": {
+        "high": "Flaggar även lätt mjuka foton",
+        "low": "Endast tydligt oskarpa foton",
+        "medium": "Oskarpa och felfokuserade foton"
+      },
       "blurryImagesTab": "Oskarpa bilder",
-      "blurThreshold": "Tröskelvärde för oskärpa",
-      "blurThresholdDesc": "Flaggar bilder med ett skärpevärde under tröskelvärdet",
       "cancel": "Avbryt",
       "close": "Stäng",
+      "closedEyesTab": "Slutna ögon",
       "cullingFailed": "Bildurvalet misslyckades",
       "cullingSuggestions": "Förslag på bildurval",
+      "detectClosedEyes": "Flagga slutna ögon",
+      "detectClosedEyesDesc": "Hittar foton där någon blinkade. Använder AI-modellen för ansikten, så gallringen tar längre tid.",
       "done": "Klart",
-      "duplicatesHeader": "Dubbletter ({{count}})",
-      "duplicatesHeader_one": "Dubbletter ({{count}})",
-      "duplicatesHeader_other": "Dubbletter ({{count}})",
+      "downloadingModel": "Laddar ned AI-modellen för ansikten…",
+      "eyesClosed": "Slutna ögon",
+      "failedNote_one": "{{count}} foto kunde inte analyseras och hoppades över.",
+      "failedNote_other": "{{count}} foton kunde inte analyseras och hoppades över.",
       "filterBlurry": "Filtrera oskarpa bilder",
-      "groupHeader": "Grupp {{index}}",
+      "filterBlurryDesc": "Hittar foton där ingenting är i fokus.",
+      "groupHeader_one": "Grupp {{index}} · {{count}} foto",
+      "groupHeader_other": "Grupp {{index}} · {{count}} foton",
       "groupSimilar": "Gruppera liknande bilder",
-      "noIssuesDesc": "Alla bilder verkar vara unika och skarpa.",
+      "groupSimilarDesc": "Grupperar bildserier och upprepade tagningar av samma ögonblick och väljer den bästa.",
+      "noIssuesDesc": "Inget att rensa: inga dubbletter, oskarpa foton eller slutna ögon hittades.",
       "noIssuesFound": "Inga problem hittades!",
+      "progressCount": "{{current}} av {{total}}",
+      "protected": "Betygsatt eller utvald",
+      "protectedNote": "Utvalda foton och foton med 2 eller fler stjärnor föreslås aldrig för borttagning.",
       "score": "Poäng: {{score}}",
+      "selectionHint": "Nedtonade foton tas bort. Klicka på ett foto för att behålla eller ta bort det.",
+      "sensitivity": {
+        "high": "Hög",
+        "low": "Låg",
+        "medium": "Medel"
+      },
       "sharpness": "Skärpa: {{sharpness}}",
       "similarGroupsTab": "Grupper med liknande bilder",
-      "similarityThreshold": "Tröskelvärde för likhet",
-      "similarityThresholdDesc": "Ett lågt tröskelvärde grupperar bara exakta dubbletter, ett högt även nästan identiska bilder",
+      "similarityLevels": {
+        "high": "Grupperar även tagningar med små skillnader i beskärning",
+        "low": "Endast nästan identiska tagningar",
+        "medium": "Tagningar av samma ögonblick"
+      },
+      "stage": {
+        "analyzing": "Analyserar foton…",
+        "grouping": "Grupperar liknande foton…",
+        "preparing": "Förbereder ansiktsigenkänning…"
+      },
       "startCulling": "Starta bildurval",
       "starting": "Startar...",
       "title": "Välj ut bilder"
@@ -1970,8 +1995,7 @@
       },
       "title": "Muskontroller",
       "zoom": "Zoomhastighetsfaktor",
-      "zoomClick": "Zooma bilden till 100 %",
-      "zoomClickDesc": "Zooma till 100 % vid klick",
+      "zoomClick": "Zooma till 100 % vid klick",
       "zoomClickInfo": "Ett klick på bilden zoomar direkt till 100 % för att kontrollera skärpa och brus. När detta är avstängt zoomar klick in stegvis.",
       "zoomDesc": "Hur snabbt bildytan zoomar med rullhjulet eller en nypgest."
     },
@@ -2070,14 +2094,8 @@
     "general": {
       "createXmp": "Skapa saknade XMP-filer",
       "createXmpDesc": "Skriver en XMP-fil för foton som saknar en, så att andra appar ser dina betyg, färgetiketter och taggar.",
-      "createXmpMissing": "Skapa XMP om det saknas",
       "displayEditIcon": "Visa redigeringsikon",
       "displayEditIconDesc": "Markerar redigerade foton med en ikon i biblioteket.",
-      "enableFocusMode": "Aktivera fokusläge",
-      "enableNeutralGreyCanvas": "Aktivera neutralgrå bakgrund",
-      "enableOsTitlebar": "Aktivera operativsystemets namnlist",
-      "enableToolFocusMode": "Aktivera verktygsfokus",
-      "enableXmpSync": "Aktivera XMP-synkronisering",
       "focusMode": "Fokusläge",
       "focusModeDesc": "Stänger andra paneler när du öppnar en.",
       "folderImageCounts": "Antal bilder i mappar",
@@ -2091,7 +2109,6 @@
       "neutralGreyCanvas": "Neutralgrå bildyta",
       "neutralGreyCanvasDesc": "Visar foton på neutralgrått för bedömning av färg och exponering, oavsett tema.",
       "poppins": "Poppins",
-      "showImageCounts": "Visa antal bilder",
       "system": "Systemets standard",
       "theme": "Tema",
       "themeDesc": "Gränssnittets färger.",
@@ -2104,8 +2121,7 @@
       "uiScaleDesc": "Oberoende av systemets bildskärmsskalning. Kompakt ger plats för mer på små skärmar.",
       "uiScaleLarge": "Stor",
       "xmpSync": "Synkronisering av XMP-metadata",
-      "xmpSyncDesc": "Synkroniserar betyg, färgetiketter och taggar med XMP-metadatafiler.",
-      "showEditIcon": "Visa på redigerade miniatyrer"
+      "xmpSyncDesc": "Synkroniserar betyg, färgetiketter och taggar med XMP-metadatafiler."
     },
     "keybinds": {
       "actions": {
@@ -2284,6 +2300,7 @@
           "title": "Utan AI"
         },
         "cloud": {
+          "description": "Kör generativa redigeringar på RapidRAW:s servrar, med en prenumeration. Samma resultat som egen drift, utan installation eller kraftfullt grafikkort. Det stöder också projektet.",
           "signedIn": {
             "active": "Molnprenumerationen är aktiv",
             "inactive": "Ingen aktiv prenumeration",
@@ -2303,24 +2320,22 @@
             "retry": "Försök ansluta igen",
             "unsupported": "Molninloggning är för närvarande endast tillgänglig på datorer."
           },
-          "title": "Molntjänst",
-          "tooltip": "Kör generativa redigeringar på RapidRAW:s servrar, med en prenumeration. Samma resultat som egen drift, utan installation eller kraftfullt grafikkort. Det stöder också projektet."
+          "title": "Molntjänst"
         },
         "connector": {
           "address": "Adress till AI Connector",
           "addressDesc": "Adress och port för din körande AI Connector.",
+          "description": "Använder din egen ComfyUI-server för generativa redigeringar och egna arbetsflöden. Gratis, men kräver ett kraftfullt grafikkort och en körande ComfyUI.",
           "failed": "Anslutningen misslyckades.",
           "success": "Anslutningen lyckades!",
           "test": "Testa",
           "testing": "Testar...",
-          "title": "Egen drift (RapidRAW AI Connector)",
-          "tooltip": "Använder din egen ComfyUI-server för generativa redigeringar och egna arbetsflöden. Gratis, men kräver ett kraftfullt grafikkort och en körande ComfyUI."
+          "title": "Egen drift (RapidRAW AI Connector)"
         },
         "cpu": {
           "description": "Kör masker, taggning och enkel generativ ersättning på den här datorn.",
           "gpuAcceleration": "GPU-acceleration",
           "gpuAccelerationDesc": "Kör brusreducering, masker, djupkartor och taggning på grafikkortet. Stäng av detta om AI-funktioner kraschar eller ser fel ut.",
-          "gpuAccelerationLabel": "Använd GPU för AI-modeller",
           "title": "Inbyggd AI"
         },
         "description": "Välj var AI-funktionerna körs.",
@@ -2332,9 +2347,8 @@
         },
         "title": "Generativ AI"
       },
-      "alwaysDecodeRaw": "Avkoda alltid RAW",
+      "alwaysDecodeRaw": "Avkoda alltid RAW för miniatyrer",
       "alwaysDecodeRawDesc": "Avkodar RAW-filer för miniatyrer i stället för att använda den inbäddade JPEG-bilden. Aktivera detta om miniatyrerna skiljer sig från den öppnade bilden.",
-      "alwaysDecodeRawLabel": "Avkoda alltid RAW för miniatyrer",
       "backend": "Bearbetningsmotor",
       "backendDesc": "Grafik-API:t som används för bearbetning. Behåll Automatiskt om inte ett annat åtgärdar krascher.",
       "backendFallback": "{{failed}} kraschade vid start på den här GPU:n, så {{using}} används tills vidare.",
@@ -2370,20 +2384,18 @@
         "addCamera": "Lägg till kamera…",
         "applyToNonRaw": "Tillämpa även på filer som inte är RAW",
         "applyToNonRawDesc": "Gäller JPEG, TIFF och PNG. JPEG-bilder från kameran är oftast redan bearbetade, så standardinställningarna kan bli för kraftiga.",
-        "autoLensCorrection": "Automatisk objektivkorrigering",
         "autoLensCorrectionDesc": "Korrigerar distorsion, kromatisk aberration och vinjettering med objektivprofilen i varje fotos metadata.",
         "cameraDefaults": "Kameraspecifika standardinställningar",
         "cameraDefaultsDesc": "Foton från de här kamerorna får en egen förinställning; andra kameror använder standardförinställningen.",
         "cameraPresetMissing": "Den valda förinställningen har raderats, så den här kameran använder standardförinställningen.",
         "description": "När standardinställningar har angetts renderas RAW-miniatyrerna i stället för att använda inbäddade förhandsvisningar, så de läses in långsammare första gången.",
-        "lensCorrection": "Objektivkorrigering",
+        "lensCorrection": "Automatisk objektivkorrigering",
         "noCamerasFound": "Inga andra kameror hittades i den öppna mappen.",
         "noPreset": "Ingen (neutral)",
         "preset": "Standardförinställning",
         "presetMissing": "Den valda förinställningen har raderats, så oredigerade foton använder neutrala värden.",
         "removeCamera": "Ta bort kamera",
         "sameAsAllCameras": "Samma som för alla kameror",
-        "scope": "Gäller för",
         "sliderReset": "Återställning av reglage",
         "sliderResetDefaults": "Standardjusteringar",
         "sliderResetDesc": "Vad ett reglage återgår till vid dubbelklick eller i snabbredigering. Maskreglage återställs alltid till neutralt.",
@@ -2410,7 +2422,6 @@
         "remove": "Ta bort",
         "title": "Redigera i"
       },
-      "enableLivePreviews": "Aktivera förhandsvisning i realtid",
       "ffmpeg": "FFmpeg",
       "ffmpegDesc": "Avkodar och kodar video och ljud. RapidRAW har en egen kopia med sig.",
       "ffmpegBundledDesc": "Videor använder det inbyggda FFmpeg {{version}}.",
@@ -2432,7 +2443,6 @@
       "images": "Bilder",
       "linuxCompat": "Kompatibilitetsläge för Linux",
       "linuxCompatDesc": "Kringgår fel i grafikdrivrutiner som lämnar fönstret tomt. Nvidia på X11 får redan detta automatiskt.",
-      "linuxCompatLabel": "Aktivera kompatibilitetsläge",
       "livePreviewQuality": "Kvalitet för förhandsvisning i realtid",
       "livePreviewQualityDesc": "Upplösning och komprimering medan du drar i reglagen. Gränssnittet svarar snabbare.",
       "livePreviews": "Interaktiv förhandsvisning i realtid",
@@ -2443,7 +2453,6 @@
         "dynamic": "Dynamisk",
         "static": "Fast upplösning"
       },
-      "nativeDpi": "Rendera med skärmens faktiska DPI",
       "preprocessing": {
         "appleRaw9": "Apple RAW 9-motor",
         "appleRaw9Desc": "Avkodar med Apples Core Image, som brusreducerar på Neural Engine men är långsammare. Kräver macOS 27 och en kamera som stöds; andra filer använder den inbyggda avkodaren.",
@@ -2453,32 +2462,20 @@
         "baselineExposureAmount": "Grundmängd",
         "baselineExposureAmountDesc": "Exponering som läggs till i RAW-filer. darktable använder +0,7 EV.",
         "baselineExposureDesc": "Ljusar upp RAW-filer med ett fast värde, eller med DNG-taggen BaselineExposure om den finns.",
+        "captureSharpening": "Fångstskärpa",
+        "captureSharpeningDesc": "Återställer fina detaljer i RAW-filer som gått förlorade genom objektiv, sensor och demosaicing.",
         "colorNr": "Grundläggande färgbrusreducering",
         "colorNrDesc": "Tar bort färgbrus tidigt i RAW-bearbetningen.",
         "defaultNonRawTonemapper": "Standardtonmappning för andra format än RAW",
         "defaultNonRawTonemapperDesc": "Tonmappning för alla bilder som inte är RAW.",
         "defaultRawTonemapper": "Standardtonmappning för RAW",
         "defaultRawTonemapperDesc": "Tonmappning för alla RAW-filer.",
-        "enableAppleRaw9": "Använd Apple RAW 9 för RAW-filer",
-        "enableBaselineExposure": "Tillämpa grundexponering på RAW-filer",
-        "enableHighlightPreservation": "Kompensera för kameralägen som bevarar högdagrar",
-        "enableHotPixels": "Ta bort heta och döda pixlar",
-        "enablePreprocessingNonRaws": "Aktivera för andra format än RAW",
-        "enableTonemapperOverride": "Aktivera åsidosättning av tonmappning",
         "highlightPreservation": "Kompensation för högdagerbevarande",
         "highlightPreservationDesc": "Återställer exponering som sänkts av lägen som Fujifilm DR200/DR400 eller Nikon Active D-Lighting.",
         "highlightRecovery": "Återställning av högdagrar i RAW",
         "highlightRecoveryDesc": "Styr hur mycket detaljer som återställs från klippta högdagrar i RAW-filer. Högre värden återställer fler detaljer men kan ge lila artefakter.",
         "hotPixels": "Borttagning av heta pixlar",
         "hotPixelsDesc": "Reparerar heta, fastnade och döda sensorpixlar i RAW-filer. Endast isolerade pixlar ersätts, så stjärnor behålls.",
-        "linearOptions": {
-          "auto": "Automatisk",
-          "gamma": "Tillämpa gamma",
-          "gamma_skip_calib": "Tillämpa gamma och hoppa över kalibrering",
-          "skip_calib": "Hoppa över kalibrering"
-        },
-        "linearRaw": "Bearbetning av linjär RAW",
-        "linearRawDesc": "Åtgärdar färgstick eller en rosa ton i vissa DNG-filer.",
         "title": "Bildförbehandling",
         "tonemapperOptions": {
           "agx": "AgX",
@@ -2518,7 +2515,6 @@
       "wgpuDescAndroid": "Inte tillgängligt på Android.",
       "wgpuDescLinuxExperimental": "Experimentellt på Linux och kan vara instabilt.",
       "wgpuDescLinuxX11": "Inte tillgängligt på X11.",
-      "wgpuLabel": "Aktivera direktrendering med WGPU",
       "workerThreads": "Arbetstrådar för miniatyrer",
       "workerThreadsDesc": "Fler trådar läser in mappar snabbare men använder mer CPU och RAM.",
       "wgpuDesc": "Ritar förhandsvisningen direkt på GPU:n i stället för via webbvyn, för snabbare förhandsvisning i realtid."
@@ -2531,7 +2527,6 @@
       "aiTagging": "AI-taggning",
       "aiTaggingDesc": "Taggar foton med en lokal CLIP-modell för sökning. Modellen hämtas och mappbläddringen blir långsammare.",
       "amount": "Antal",
-      "automaticAiTagging": "Automatisk AI-taggning",
       "clearCustomTooltip": "Rensa AI-tagglistan",
       "clearShortcutsTooltip": "Rensa tagggenvägar",
       "customList": "Egen AI-tagglista",
@@ -2703,6 +2698,7 @@
       "importFailed": "Det gick inte att importera LUT:ar",
       "intensity": "Intensitet",
       "label": "LUT",
+      "cameraLut": "Konverterar loggmaterial. Välj den under ”Kamera-Log”.",
       "removeLut": "Ta bort LUT",
       "select": "Välj",
       "selectLutFile": "Välj en LUT-fil",
@@ -2749,16 +2745,17 @@
         "offline": "Ingen internetanslutning.",
         "missingFolder": "Mappen saknas."
       }
+    },
+    "toolbar": {
+      "more": "Mer"
     }
   },
   "video": {
     "captions": {
       "add": "Lägg till",
-      "backdrop": "Textbakgrund",
       "bold": "Fet",
       "color": "Färg",
       "delete": "Radera undertext",
-      "downloading": "Hämtar modell… {{percent}} %",
       "editText": "Redigera text",
       "empty": "Inga undertexter ännu.",
       "exportSrt": "Exportera SRT",
@@ -2786,7 +2783,31 @@
       "replaceMessage_other": "De {{count}} befintliga undertexterna ersätts.",
       "replace": "Ersätt",
       "append": "Lägg till",
-      "files": "Undertextfiler"
+      "splitAtPlayhead": "Dela vid uppspelningshuvudet",
+      "mergeSelected": "Sammanfoga markerade",
+      "deleteSelected": "Radera markerade",
+      "selectAll": "Markera alla undertexter",
+      "copyText": "Kopiera text",
+      "textCopied": "Undertexten kopierades.",
+      "copyFailed": "Det gick inte att kopiera undertexten.",
+      "deleteAll": "Radera alla undertexter",
+      "deleteAllConfirm": "Radera alla",
+      "deleteAllMessage": "Alla undertexter raderas.",
+      "speech": "Tal till text",
+      "lengthLabel": "Längd",
+      "length": {
+        "lines": "Två rader",
+        "line": "En rad",
+        "short": "Kort"
+      },
+      "removeFillers": "Ta bort utfyllnadsord",
+      "removeFillersHint": "Utelämnar tvekljud som ”eh” eller ”öh”.",
+      "highlight": "Markera talat ord",
+      "highlightColor": "Markeringsfärg",
+      "highlightBold": "Fet markering",
+      "transcript": "Transkription",
+      "followClips": "Följ klipp",
+      "stopFollowing": "Sluta följa klipp"
     },
     "clip": {
       "mute": "Ljud av",
@@ -2828,6 +2849,7 @@
       "exportVideos": "Exportera videor",
       "exported_one": "{{count}} video har exporterats",
       "exported_other": "{{count}} videor har exporterats",
+      "h264Limit": "H.264 klarar upp till {{size}} px, så den här exporten skalas ned. Välj HEVC för full storlek.",
       "hardwareEncoding": "GPU-kodning",
       "mixedNote_one": "{{count}} video exporteras separat.",
       "mixedNote_other": "{{count}} videor exporteras separat.",
@@ -2904,6 +2926,7 @@
       "kbps": "{{value}} kbit/s",
       "fps": "{{fps}} fps",
       "originalRate": "Original ({{fps}} fps)",
+      "originalSize": "Original ({{width}} × {{height}})",
       "proResQuality": {
         "high": "422 HQ",
         "medium": "422",
@@ -2983,8 +3006,14 @@
       "detachAudio": "Koppla loss ljud",
       "direction": "Riktning",
       "directions": {
+        "bright": "Högdagrar först",
+        "clockwise": "Medurs",
+        "counterClockwise": "Moturs",
+        "dark": "Skuggor först",
         "down": "Ned",
+        "in": "Zooma in",
         "left": "Vänster",
+        "out": "Zooma ut",
         "right": "Höger",
         "up": "Upp"
       },
@@ -3073,6 +3102,8 @@
       "matteNoSource": "Inget på spåret ovanför.",
       "frameInterpolation": "Bildruteinterpolering",
       "cameraLogDetected": "{{name}} (identifierad)",
+      "mixed": "Blandat",
+      "detachMuted": "Slå på ljudet i klippet för att koppla loss ljudet.",
       "cornerPin": "Hörnfästning",
       "views": {
         "video": "Video",
@@ -3084,7 +3115,14 @@
       "end": "Slut",
       "cornerRadius": "Hörnradie",
       "captionCount_one": "{{count}} undertext markerad",
-      "captionCount_other": "{{count}} undertexter markerade"
+      "captionCount_other": "{{count}} undertexter markerade",
+      "codec": "Kodek",
+      "textCase": {
+        "none": "Original",
+        "upper": "Versaler",
+        "lower": "Gemener"
+      },
+      "backdropOpacity": "Opacitet för textbakgrund"
     },
     "jobs": {
       "cancel": "Avbryt",
@@ -3116,6 +3154,7 @@
       "deleteAll": "Radera alla nyckelbildrutor",
       "allValues": "Alla värden",
       "transform": "Nyckelbildrutor för transformering",
+      "equalizer": "Equalizer-nyckelbildrutor",
       "ease": {
         "linear": "Linjär",
         "easeIn": "Mjuk start",
@@ -3151,7 +3190,6 @@
       "aiFollowing": "Följer varje bildruta.",
       "lost": "Objektet tappades. Prova ett område med mer detaljer.",
       "noShape": "Rita en form- eller penselmask först.",
-      "title": "Spåra mask",
       "aiFollowPartial": "Följer en del av klippet.",
       "mask": "Mask",
       "custom": "Anpassad",
@@ -3190,6 +3228,7 @@
       "search": "Sök",
       "insertAtPlayhead": "Infoga vid spelhuvudet",
       "overwriteAtPlayhead": "Skriv över vid spelhuvudet",
+      "revealInTimeline": "Visa i tidslinjen",
       "all": "Alla",
       "unused": "Oanvända",
       "used": "Används i tidslinjen",
@@ -3275,6 +3314,7 @@
       "name_other": "Kapslad {{count}}"
     },
     "timeline": {
+      "revealInMedia": "Visa i projektmedia",
       "addTitle": "Lägg till titel",
       "adjustmentLayer": "Justeringslager",
       "clearRange": "Rensa in- och utpunkt",
@@ -3284,6 +3324,7 @@
       "duplicate": "Duplicera",
       "fit": "Anpassa",
       "hideBeats": "Dölj taktslag",
+      "hideWaveform": "Dölj vågform",
       "crossfade": "Övertoning",
       "removeCrossfade": "Ta bort övertoning",
       "hideTrack": "Dölj spår",
@@ -3314,6 +3355,7 @@
       "setIn": "Ange inpunkt",
       "setOut": "Ange utpunkt",
       "showBeats": "Visa taktslag",
+      "showWaveform": "Visa vågform",
       "showTrack": "Visa spår",
       "snapping": "Fästning",
       "solid": "Färgyta",
@@ -3339,11 +3381,14 @@
       "dragIn": "Dra för att flytta inpunkten",
       "dragOut": "Dra för att flytta utpunkten",
       "collapse": "Fäll ihop tidslinjen",
-      "expand": "Fäll ut tidslinjen"
+      "expand": "Fäll ut tidslinjen",
+      "portraitLayout": "Stående layout"
     },
     "titles": {
       "presets": {
+        "bigBold": "Stor och fet",
         "lowerThird": "Namnskylt",
+        "minimal": "Minimal",
         "title": "Titel"
       },
       "text": "Text"
@@ -3359,8 +3404,12 @@
       "probeFailed_other": "Kunde inte läsa {{count}} filer.",
       "aiMasksFailed": "Kunde inte uppdatera AI-maskerna.",
       "reframeFailed": "Kunde inte rama om klippet.",
-      "frameFailed": "Kunde inte visa den här bildrutan.",
-      "needsGpuRenderer": "Videoredigering kräver GPU-renderaren."
+      "frameFailed": "Kunde inte visa den här bildrutan."
+    },
+    "gpuRenderer": {
+      "title": "Videoredigering är inte tillgänglig",
+      "message": "Videoredigering kräver {{setting}}. Aktivera det under {{settings}} › {{category}} och starta om RapidRAW.",
+      "openSettings": "Öppna inställningar"
     },
     "tracking": {
       "backward": "Bakåt",
@@ -3396,21 +3445,26 @@
         "fillTip": "Täcker ytan och beskär det som sticker ut",
         "fitTip": "Visar hela lagret inom ytan",
         "stretchTip": "Sträcker lagret till ytans hörn"
-      }
+      },
+      "area": "Område",
+      "motion": "Rörelse",
+      "direction": "Riktning"
     },
     "transitions": {
       "blur": "Oskärpa",
       "dipToBlack": "Tona till svart",
-      "dipToWhite": "Tona till vitt",
       "dissolve": "Övertoning",
-      "iris": "Iris",
+      "flash": "Blixt",
+      "glitch": "Glitch",
+      "lumaFade": "Lumatoning",
       "none": "Ingen",
       "push": "Skjut",
+      "shake": "Skakning",
       "slide": "Glid",
       "spin": "Snurra",
-      "whip": "Snabbpanorering",
       "wipe": "Ridå",
       "zoom": "Zoom",
+      "zoomBlur": "Zoomoskärpa",
       "fade": "Toning",
       "pop": "Pop",
       "typewriter": "Skrivmaskin",
@@ -3480,7 +3534,8 @@
       "noRecent": "Inga nyligen öppnade projekt",
       "removeFromRecent": "Ta bort från senaste",
       "more": "Fler…",
-      "saveAs": "Spara projekt som"
+      "saveAs": "Spara projekt som",
+      "fpsMismatch": "Det här klippet är {{clip}} fps, projektet är {{project}} fps."
     },
     "proxies": {
       "title": "Proxyfiler",
@@ -3513,7 +3568,7 @@
         "custom": "Anpassad"
       },
       "keyColor": "Nyckelfärg",
-      "pickColor": "Välj från skärmen",
+      "pickColor": "Välj från bilden",
       "tolerance": "Tolerans",
       "softness": "Mjukhet",
       "spill": "Färgspill"
@@ -3522,7 +3577,6 @@
       "equalizer": "Equalizer",
       "enhance": "Förbättra",
       "off": "Av",
-      "resetEqualizer": "Återställ equalizer",
       "compressorInfo": "Tröskel {{threshold}} · Förhållande {{ratio}}:1"
     },
     "timelapse": {
@@ -3585,6 +3639,17 @@
       "settings": "Projektinställningar",
       "tracks": "Redigera spår",
       "project": "Redigera projekt"
+    },
+    "thumbnail": {
+      "title": "Miniatyr",
+      "source": "Källa",
+      "firstClip": "Första klippet",
+      "frame": "Fångad bildruta",
+      "fromFrame": "Använd bildruta som miniatyr",
+      "chooseImage": "Välj bild…",
+      "reset": "Återställ miniatyr",
+      "failed": "Det gick inte att ange miniatyren.",
+      "imageFiles": "Bilder"
     }
   }
 }

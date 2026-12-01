@@ -152,7 +152,6 @@
       "aiUpscale": "RapidRes 2x",
       "aiUpscaleDetail": "Detall",
       "blueYellow": "Blau/Groc",
-      "capture": "Captura",
       "centre": "Centre",
       "chromaticAberration": "Aberració cromàtica",
       "clarity": "Claredat",
@@ -245,6 +244,7 @@
       "roundness": "Rodonesa",
       "size": "Mida",
       "spatial": "Espacial",
+      "needsFootage": "Les capes d'ajust no tenen profunditat. Afegeix-ho al vídeo de sota.",
       "vignette": "Vinyetatge",
       "motionBlurShutter": "Angle d'obturació",
       "analyzingClip": "S'està analitzant el clip",
@@ -415,6 +415,7 @@
       "denoise_many": "Reduir soroll",
       "denoise_other": "Reduir soroll",
       "duplicateImage": "Duplicar imatge",
+      "duplicateProject": "Duplicar projecte",
       "enable": "Activar",
       "exportImage_one": "Exportar imatge",
       "exportImage_many": "Exportar {{count}} imatges",
@@ -1268,7 +1269,7 @@
       "advanced": "Avançat",
       "destination": "Destinació",
       "fileNaming": "Nomenclatura de fitxers",
-      "fileSettings": "Configuració del fitxer",
+      "format": "Format",
       "imageSizing": "Mida de la imatge",
       "metadata": "Metadades",
       "watermark": "Marca d'aigua"
@@ -1434,12 +1435,9 @@
       "addTagPlaceholder": "Afegir etiqueta...",
       "altCullingPreviewHighRes": "Vista prèvia de cribratge d'alta resolució",
       "altThumbnailLoading": "S'està carregant la miniatura",
-      "aperture": "Obertura",
       "cameraSettings": "Configuració de la càmera",
       "colorLabel": "Etiqueta de color",
       "dimensions": "Dimensions",
-      "focalLength": "Distància focal",
-      "iso": "ISO",
       "metadata": "Metadades",
       "noMetadataAvailable": "No hi ha metadades disponibles",
       "none": "Cap",
@@ -1447,7 +1445,6 @@
       "rateAndLabel": "Puntuar i Etiquetar",
       "rating": "Puntuació",
       "selectImagesToCompare": "Seleccioneu imatges per comparar",
-      "shutterSpeed": "Velocitat d'obturació",
       "syncZoomAndPan": "Sincronitzar zoom i desplaçament",
       "tags": "Etiquetes",
       "toggleFit": "Alternar 1:1 / Ajustar",
@@ -1598,10 +1595,6 @@
       "imagesCount_other": "{{count}} imatges",
       "immichPlaceholder": "Emmagatzemat a Immich — no baixat",
       "rejected": "Rebutjada",
-      "tooltipAperture": "Obertura",
-      "tooltipFocalLength": "Distància focal",
-      "tooltipIso": "ISO",
-      "tooltipShutterSpeed": "Velocitat d'obturació",
       "tooltipVirtualCopy": "Còpia virtual"
     },
     "jobs": {
@@ -1634,6 +1627,12 @@
       "rate": "{{size}}/s",
       "remaining": "{{time}} restants",
       "cancelDownload": "Cancel·la la baixada"
+    },
+    "opened": {
+      "title": "Fitxers oberts",
+      "skipped_one": "No s'ha pogut obrir {{count}} fitxer",
+      "skipped_many": "No s'han pogut obrir {{count}} fitxers",
+      "skipped_other": "No s'han pogut obrir {{count}} fitxers"
     },
     "reject": {
       "deleteConfirm": "Eliminar les rebutjades",
@@ -1841,34 +1840,62 @@
     },
     "culling": {
       "actionDelete": "Moure a la paperera",
-      "actionRateZero": "Establir puntuació a 1 estrella",
+      "actionRateOne": "Establir puntuació a 1 estrella",
       "actionReject": "Marcar com a rebutjada",
-      "applyButton_one": "Aplicar a {{count}} imatge",
       "applyButton_many": "Aplicar a {{count}} imatges",
+      "applyButton_one": "Aplicar a {{count}} imatge",
       "applyButton_other": "Aplicar a {{count}} imatges",
-      "bestImage": "Millor imatge",
+      "bestImage": "Millor",
+      "blurLevels": {
+        "high": "També marca fotos lleugerament suaus",
+        "low": "Només fotos clarament borroses",
+        "medium": "Fotos borroses i desenfocades"
+      },
       "blurryImagesTab": "Imatges borroses",
-      "blurThreshold": "Llindar de desenfocament",
-      "blurThresholdDesc": "Marca les imatges amb una puntuació de nitidesa inferior al llindar",
       "cancel": "Cancel·lar",
       "close": "Tancar",
+      "closedEyesTab": "Ulls tancats",
       "cullingFailed": "El cribratge ha fallat",
       "cullingSuggestions": "Suggeriments de cribratge",
+      "detectClosedEyes": "Marcar ulls tancats",
+      "detectClosedEyesDesc": "Troba fotos on algú ha parpellejat. Fa servir el model d'IA de cares, de manera que la selecció triga més.",
       "done": "Fet",
-      "duplicatesHeader": "Duplicats ({{count}})",
-      "duplicatesHeader_one": "Duplicats ({{count}})",
-      "duplicatesHeader_many": "Duplicats ({{count}})",
-      "duplicatesHeader_other": "Duplicats ({{count}})",
+      "downloadingModel": "S'està baixant el model d'IA de cares…",
+      "eyesClosed": "Ulls tancats",
+      "failedNote_many": "{{count}} fotos no s'han pogut analitzar i s'han omès.",
+      "failedNote_one": "{{count}} foto no s'ha pogut analitzar i s'ha omès.",
+      "failedNote_other": "{{count}} fotos no s'han pogut analitzar i s'han omès.",
       "filterBlurry": "Filtrar imatges borroses",
-      "groupHeader": "Grup {{index}}",
+      "filterBlurryDesc": "Troba fotos on res no està enfocat.",
+      "groupHeader_many": "Grup {{index}} · {{count}} fotos",
+      "groupHeader_one": "Grup {{index}} · {{count}} foto",
+      "groupHeader_other": "Grup {{index}} · {{count}} fotos",
       "groupSimilar": "Agrupar imatges similars",
-      "noIssuesDesc": "Toutes les imatges semblen ser úniques i nítides.",
+      "groupSimilarDesc": "Agrupa ràfegues i preses repetides del mateix moment i tria la millor.",
+      "noIssuesDesc": "Res a netejar: no s'han trobat duplicats, fotos borroses ni ulls tancats.",
       "noIssuesFound": "No s'ha trobat cap problema!",
+      "progressCount": "{{current}} de {{total}}",
+      "protected": "Valorada o seleccionada",
+      "protectedNote": "Les fotos seleccionades i les valorades amb 2 estrelles o més mai no es proposen per eliminar.",
       "score": "Puntuació: {{score}}",
+      "selectionHint": "Les fotos esvaïdes s'eliminaran. Feu clic en una foto per conservar-la o eliminar-la.",
+      "sensitivity": {
+        "high": "Alta",
+        "low": "Baixa",
+        "medium": "Mitjana"
+      },
       "sharpness": "Nitidesa: {{sharpness}}",
       "similarGroupsTab": "Grups similars",
-      "similarityThreshold": "Llindar de similitud",
-      "similarityThresholdDesc": "Un llindar baix només agrupa duplicats exactes, un d'alt també agrupa gairebé duplicats",
+      "similarityLevels": {
+        "high": "També agrupa preses amb petits canvis d'enquadrament",
+        "low": "Només preses gairebé idèntiques",
+        "medium": "Preses del mateix moment"
+      },
+      "stage": {
+        "analyzing": "S'estan analitzant les fotos…",
+        "grouping": "S'estan agrupant les fotos similars…",
+        "preparing": "S'està preparant la detecció de cares…"
+      },
       "startCulling": "Iniciar cribratge",
       "starting": "S'està iniciant...",
       "title": "Cribrar imatges"
@@ -2048,6 +2075,7 @@
         "buttonText": "Text dels botons",
         "cardActive": "Element actiu",
         "hover": "Ressaltat en passar-hi",
+        "menuHover": "Ressaltat del menú",
         "surface": "Superfície",
         "textPrimary": "Text principal",
         "textSecondary": "Text secundari"
@@ -2146,8 +2174,7 @@
       },
       "title": "Controls del ratolí",
       "zoom": "Multiplicador de velocitat del zoom",
-      "zoomClick": "Amplia la foto al 100%",
-      "zoomClickDesc": "Zoom al 100% en fer clic",
+      "zoomClick": "Zoom al 100% en fer clic",
       "zoomClickInfo": "En fer clic a la foto s'amplia directament al 100% per comprovar la nitidesa i el soroll. Si està desactivat, el clic amplia gradualment.",
       "zoomDesc": "Velocitat del zoom del llenç amb la roda o el gest de pessigar."
     },
@@ -2249,14 +2276,8 @@
     "general": {
       "createXmp": "Crear fitxers XMP que falten",
       "createXmpDesc": "Escriu un fitxer XMP per a les fotos que no en tenen, perquè altres aplicacions vegin les puntuacions, etiquetes de color i etiquetes.",
-      "createXmpMissing": "Crear XMP si falta",
       "displayEditIcon": "Mostrar icona d'edició",
       "displayEditIconDesc": "Marca les fotos editades amb una icona a la biblioteca.",
-      "enableFocusMode": "Activar mode de concentració",
-      "enableNeutralGreyCanvas": "Activa el fons gris neutre",
-      "enableOsTitlebar": "Activar barra de títol del SO",
-      "enableToolFocusMode": "Activar mode de concentració en eines",
-      "enableXmpSync": "Activar sincronització XMP",
       "focusMode": "Mode de concentració",
       "focusModeDesc": "Tanca els altres taulers quan n'obres un.",
       "folderImageCounts": "Recomptes d'imatges a les carpetes",
@@ -2270,7 +2291,6 @@
       "neutralGreyCanvas": "Llenç gris neutre",
       "neutralGreyCanvasDesc": "Mostra les fotos sobre gris neutre per valorar el color i l'exposició, sigui quin sigui el tema.",
       "poppins": "Poppins",
-      "showImageCounts": "Mostrar recomptes d'imatges",
       "system": "Predeterminat del sistema",
       "theme": "Tema",
       "themeDesc": "Colors de la interfície.",
@@ -2283,8 +2303,7 @@
       "uiScaleDesc": "Independent de l'escalat de pantalla del sistema. Les mides compactes mostren més contingut en pantalles petites.",
       "uiScaleLarge": "Gran",
       "xmpSync": "Sincronització de metadades XMP",
-      "xmpSyncDesc": "Sincronitza puntuacions, etiquetes de color i etiquetes amb fitxers sidecar XMP.",
-      "showEditIcon": "Mostrar a les miniatures editades"
+      "xmpSyncDesc": "Sincronitza puntuacions, etiquetes de color i etiquetes amb fitxers sidecar XMP."
     },
     "keybinds": {
       "actions": {
@@ -2463,6 +2482,7 @@
           "title": "Sense IA"
         },
         "cloud": {
+          "description": "Executa les edicions generatives als servidors de RapidRAW, amb una subscripció. Els mateixos resultats que l'autoallotjament sense configuració ni una GPU potent. A més, dona suport al projecte.",
           "signedIn": {
             "active": "Subscripció al núvol Activa",
             "inactive": "Sense subscripció activa",
@@ -2482,24 +2502,22 @@
             "retry": "Tornar a intentar la connexió",
             "unsupported": "L'inici de sessió al núvol actualment només està disponible a l'escriptori."
           },
-          "title": "Servei al núvol",
-          "tooltip": "Executa les edicions generatives als servidors de RapidRAW, amb una subscripció. Els mateixos resultats que l'autoallotjament sense configuració ni una GPU potent. A més, dona suport al projecte."
+          "title": "Servei al núvol"
         },
         "connector": {
           "address": "Adreça de l'AI Connector",
           "addressDesc": "Adreça i port del teu AI Connector en execució.",
+          "description": "Utilitza el teu propi servidor ComfyUI per a edicions generatives i fluxos de treball personalitzats. Gratuït, però cal una GPU potent i ComfyUI en execució.",
           "failed": "La connexió ha fallat.",
           "success": "Connexió correcta!",
           "test": "Prova",
           "testing": "S'està provant...",
-          "title": "Autoallotjat (RapidRAW AI Connector)",
-          "tooltip": "Utilitza el teu propi servidor ComfyUI per a edicions generatives i fluxos de treball personalitzats. Gratuït, però cal una GPU potent i ComfyUI en execució."
+          "title": "Autoallotjat (RapidRAW AI Connector)"
         },
         "cpu": {
           "description": "Executa màscares, etiquetatge i substitució generativa simple en aquest ordinador.",
           "gpuAcceleration": "Acceleració per GPU",
           "gpuAccelerationDesc": "Executa la reducció de soroll, les màscares, els mapes de profunditat i l'etiquetatge a la targeta gràfica. Desactiva-ho si les funcions d'IA fallen o donen resultats incorrectes.",
-          "gpuAccelerationLabel": "Utilitza la GPU per als models d'IA",
           "title": "IA integrada"
         },
         "description": "Tria on s'executen les funcions d'IA.",
@@ -2511,9 +2529,8 @@
         },
         "title": "IA Generativa"
       },
-      "alwaysDecodeRaw": "Descodificar sempre els RAW",
+      "alwaysDecodeRaw": "Descodificar sempre els RAW per a miniatures",
       "alwaysDecodeRawDesc": "Descodifica els fitxers RAW per a les miniatures en lloc d'utilitzar el JPEG incrustat. Activa-ho si les miniatures no coincideixen amb la foto oberta.",
-      "alwaysDecodeRawLabel": "Descodificar sempre els RAW per a miniatures",
       "backend": "Motor de processament",
       "backendDesc": "L'API de gràfics que s'utilitza per al processament. Mantén Auto tret que una altra solucioni bloquejos.",
       "backendFallback": "{{failed}} ha fallat en iniciar-se en aquesta GPU, així que de moment s'utilitza {{using}}.",
@@ -2549,20 +2566,18 @@
         "addCamera": "Afegir càmera…",
         "applyToNonRaw": "Aplicar també als fitxers no RAW",
         "applyToNonRawDesc": "Inclou JPEG, TIFF i PNG. Els JPEG de la càmera solen estar ja processats, així que els valors per defecte poden ser excessius.",
-        "autoLensCorrection": "Correcció automàtica d'objectiu",
         "autoLensCorrectionDesc": "Corregeix la distorsió, l'aberració cromàtica i el vinyetatge amb el perfil d'objectiu de les metadades de cada foto.",
         "cameraDefaults": "Valors per defecte per càmera",
         "cameraDefaultsDesc": "Les fotos d'aquestes càmeres tenen el seu propi preajust; les altres càmeres fan servir el preajust per defecte.",
         "cameraPresetMissing": "El preajust escollit s'ha eliminat, per això aquesta càmera fa servir el preajust per defecte.",
         "description": "Amb valors per defecte, les miniatures RAW es renderitzen en lloc de fer servir les previsualitzacions incrustades, i al principi carreguen més lentament.",
-        "lensCorrection": "Correcció d'objectiu",
+        "lensCorrection": "Correcció automàtica d'objectiu",
         "noCamerasFound": "No s'han trobat altres càmeres a la carpeta oberta.",
         "noPreset": "Cap (neutre)",
         "preset": "Preajust per defecte",
         "presetMissing": "El preajust escollit s'ha eliminat, per això les fotos sense editar fan servir valors neutres.",
         "removeCamera": "Treure la càmera",
         "sameAsAllCameras": "Igual que totes les càmeres",
-        "scope": "S'aplica a",
         "sliderReset": "Restabliment dels controls lliscants",
         "sliderResetDefaults": "Ajustaments per defecte",
         "sliderResetDesc": "El valor al qual torna un control lliscant amb doble clic o a l'edició ràpida. Els controls de màscara sempre tornen al seu valor neutre.",
@@ -2589,7 +2604,6 @@
         "remove": "Elimina",
         "title": "Edita a"
       },
-      "enableLivePreviews": "Activar vistes prèvies en directe",
       "ffmpeg": "FFmpeg",
       "ffmpegDesc": "Descodifica i codifica vídeo i àudio. RapidRAW n'inclou la seva pròpia còpia.",
       "ffmpegBundledDesc": "Els vídeos fan servir l'FFmpeg {{version}} integrat.",
@@ -2611,7 +2625,6 @@
       "images": "Imatges",
       "linuxCompat": "Mode de compatibilitat de Linux",
       "linuxCompatDesc": "Evita errors dels controladors de GPU que deixen la finestra en blanc. Nvidia amb X11 ja ho té automàticament.",
-      "linuxCompatLabel": "Activar el mode de compatibilitat",
       "livePreviewQuality": "Qualitat de la vista prèvia en directe",
       "livePreviewQualityDesc": "Resolució i compressió mentre arrossegues els controls lliscants. El mode Rendiment respon millor.",
       "livePreviews": "Vistes prèvies interactives en directe",
@@ -2622,7 +2635,6 @@
         "dynamic": "Dinàmica",
         "static": "Resolució fixa"
       },
-      "nativeDpi": "Renderitzar a la DPI nativa",
       "preprocessing": {
         "appleRaw9": "Motor Apple RAW 9",
         "appleRaw9Desc": "Descodifica amb Core Image d'Apple, que redueix el soroll al Neural Engine però és més lent. Requereix macOS 27 i una càmera compatible; els altres fitxers fan servir el descodificador integrat.",
@@ -2632,32 +2644,20 @@
         "baselineExposureAmount": "Quantitat base",
         "baselineExposureAmountDesc": "Exposició afegida als fitxers RAW. darktable utilitza +0,7 EV.",
         "baselineExposureDesc": "Aclareix els fitxers RAW en una quantitat fixa, o segons l'etiqueta DNG BaselineExposure si n'hi ha.",
+        "captureSharpening": "Enfocament de captura",
+        "captureSharpeningDesc": "Recupera el detall fi perdut per l'objectiu, el sensor i el demosaicat als fitxers RAW.",
         "colorNr": "Reducció de soroll de color base",
         "colorNrDesc": "Elimina el soroll de color al principi del processament RAW.",
         "defaultNonRawTonemapper": "Mapejador de tons predeterminat No-RAW",
         "defaultNonRawTonemapperDesc": "Mapejador de tons per a totes les imatges no RAW.",
         "defaultRawTonemapper": "Mapejador de tons predeterminat RAW",
         "defaultRawTonemapperDesc": "Mapejador de tons per a tots els fitxers RAW.",
-        "enableAppleRaw9": "Utilitza Apple RAW 9 per als fitxers RAW",
-        "enableBaselineExposure": "Aplica l'exposició base als fitxers RAW",
-        "enableHighlightPreservation": "Compensa els modes de preservació de llums de la càmera",
-        "enableHotPixels": "Elimina els píxels calents i morts",
-        "enablePreprocessingNonRaws": "Activar per a No-RAW",
-        "enableTonemapperOverride": "Activar la sobreescriptura del mapejador de tons",
         "highlightPreservation": "Compensació de la preservació de llums",
         "highlightPreservationDesc": "Restaura l'exposició reduïda per modes com Fujifilm DR200/DR400 o D-Lighting actiu de Nikon.",
         "highlightRecovery": "Recuperació de llums altes RAW",
         "highlightRecoveryDesc": "Controla la quantitat de detalls que es recuperen de les llums altes retallades als fitxers RAW. Valors més alts recuperen més detalls però poden introduir artefactes de color porpra.",
         "hotPixels": "Eliminació de píxels calents",
         "hotPixelsDesc": "Corregeix els píxels calents, encallats i morts del sensor als fitxers RAW. Només es substitueixen píxels aïllats, de manera que les estrelles es conserven.",
-        "linearOptions": {
-          "auto": "Auto",
-          "gamma": "Aplicar Gamma",
-          "gamma_skip_calib": "Aplicar Gamma i Ometre calibratge",
-          "skip_calib": "Ometre calibratge"
-        },
-        "linearRaw": "Processament RAW lineal",
-        "linearRawDesc": "Corregeix desviacions de color o un tint rosa en alguns fitxers DNG.",
         "title": "Preprocessament d'imatges",
         "tonemapperOptions": {
           "agx": "AgX",
@@ -2697,7 +2697,6 @@
       "wgpuDescAndroid": "No disponible a Android.",
       "wgpuDescLinuxExperimental": "Experimental a Linux i pot ser inestable.",
       "wgpuDescLinuxX11": "No disponible a X11.",
-      "wgpuLabel": "Activar la renderització directa WGPU",
       "workerThreads": "Fils de treball per a les miniatures",
       "workerThreadsDesc": "Més fils carreguen les carpetes més ràpid, però fan servir més CPU i RAM.",
       "wgpuDesc": "Dibuixa la previsualització directament a la GPU en lloc de passar per la vista web, per a previsualitzacions en directe més ràpides."
@@ -2710,7 +2709,6 @@
       "aiTagging": "Etiquetatge per IA",
       "aiTaggingDesc": "Etiqueta les fotos amb un model CLIP local per a la cerca. Baixa el model i alenteix la navegació per carpetes.",
       "amount": "Quantitat",
-      "automaticAiTagging": "Etiquetatge automàtic per IA",
       "clearCustomTooltip": "Esborrar la llista d'etiquetes d'IA",
       "clearShortcutsTooltip": "Esborrar les dreceres d'etiquetatge",
       "customList": "Llista d'etiquetes d'IA personalitzada",
@@ -2896,6 +2894,7 @@
       "importFailed": "Error en importar LUTs",
       "intensity": "Intensitat",
       "label": "LUT",
+      "cameraLut": "Converteix imatges log. Tria-la a «Log de càmera».",
       "removeLut": "Eliminar LUT",
       "select": "Seleccionar",
       "selectLutFile": "Seleccionar un fitxer LUT",
@@ -2942,16 +2941,17 @@
         "offline": "No hi ha connexió a Internet.",
         "missingFolder": "Falta la carpeta."
       }
+    },
+    "toolbar": {
+      "more": "Més"
     }
   },
   "video": {
     "captions": {
       "add": "Afegir",
-      "backdrop": "Requadre",
       "bold": "Negreta",
       "color": "Color",
       "delete": "Eliminar subtítol",
-      "downloading": "S'està baixant el model… {{percent}}%",
       "editText": "Editar el text",
       "empty": "Encara no hi ha subtítols.",
       "exportSrt": "Exportar SRT",
@@ -2980,7 +2980,31 @@
       "replaceMessage_other": "Se substituiran els {{count}} subtítols existents.",
       "replace": "Substituir",
       "append": "Afegir",
-      "files": "Fitxers de subtítols"
+      "splitAtPlayhead": "Dividir al capçal",
+      "mergeSelected": "Combinar la selecció",
+      "deleteSelected": "Eliminar la selecció",
+      "selectAll": "Seleccionar tots els subtítols",
+      "copyText": "Copiar el text",
+      "textCopied": "S’ha copiat el text dels subtítols.",
+      "copyFailed": "No s’ha pogut copiar el text dels subtítols.",
+      "deleteAll": "Eliminar tots els subtítols",
+      "deleteAllConfirm": "Eliminar-ho tot",
+      "deleteAllMessage": "S’eliminaran tots els subtítols.",
+      "speech": "Veu a text",
+      "lengthLabel": "Longitud",
+      "length": {
+        "lines": "Dues línies",
+        "line": "Una línia",
+        "short": "Curt"
+      },
+      "removeFillers": "Treure les vacil·lacions",
+      "removeFillersHint": "Omet vacil·lacions com «ehm» o «mmm».",
+      "highlight": "Ressaltar la paraula parlada",
+      "highlightColor": "Color de ressaltat",
+      "highlightBold": "Ressaltat en negreta",
+      "transcript": "Transcripció",
+      "followClips": "Seguir els clips",
+      "stopFollowing": "Deixar de seguir els clips"
     },
     "clip": {
       "mute": "Silenciar",
@@ -3023,6 +3047,7 @@
       "exported_one": "{{count}} vídeo exportat",
       "exported_many": "{{count}} vídeos exportats",
       "exported_other": "{{count}} vídeos exportats",
+      "h264Limit": "L'H.264 arriba fins a {{size}} px, així que aquesta exportació es redueix. Tria HEVC per a la mida completa.",
       "hardwareEncoding": "Codificació per GPU",
       "mixedNote_one": "{{count}} vídeo s'exporta per separat.",
       "mixedNote_many": "{{count}} vídeos s'exporten per separat.",
@@ -3102,6 +3127,7 @@
       "kbps": "{{value}} kbps",
       "fps": "{{fps}} fps",
       "originalRate": "Original ({{fps}} fps)",
+      "originalSize": "Original ({{width}} × {{height}})",
       "proResQuality": {
         "high": "422 HQ",
         "medium": "422",
@@ -3182,8 +3208,14 @@
       "detachAudio": "Separar l'àudio",
       "direction": "Direcció",
       "directions": {
+        "bright": "Llums primer",
+        "clockwise": "Sentit horari",
+        "counterClockwise": "Sentit antihorari",
+        "dark": "Ombres primer",
         "down": "Avall",
+        "in": "Apropar",
         "left": "Esquerra",
+        "out": "Allunyar",
         "right": "Dreta",
         "up": "Amunt"
       },
@@ -3274,6 +3306,8 @@
       "matteNoSource": "No hi ha res a la pista superior.",
       "frameInterpolation": "Interpolació de fotogrames",
       "cameraLogDetected": "{{name}} (detectat)",
+      "mixed": "Mixt",
+      "detachMuted": "Activa el so del clip per separar-ne l'àudio.",
       "cornerPin": "Fixar cantonades",
       "views": {
         "video": "Vídeo",
@@ -3286,7 +3320,14 @@
       "cornerRadius": "Radi de les cantonades",
       "captionCount_one": "{{count}} subtítol seleccionat",
       "captionCount_many": "{{count}} subtítols seleccionats",
-      "captionCount_other": "{{count}} subtítols seleccionats"
+      "captionCount_other": "{{count}} subtítols seleccionats",
+      "codec": "Còdec",
+      "textCase": {
+        "none": "Original",
+        "upper": "Majúscules",
+        "lower": "Minúscules"
+      },
+      "backdropOpacity": "Opacitat del requadre"
     },
     "jobs": {
       "cancel": "Cancel·lar",
@@ -3318,6 +3359,7 @@
       "deleteAll": "Eliminar tots els fotogrames clau",
       "allValues": "Tots els valors",
       "transform": "Fotogrames clau de transformació",
+      "equalizer": "Fotogrames clau de l'equalitzador",
       "ease": {
         "linear": "Lineal",
         "easeIn": "Entrada suau",
@@ -3353,7 +3395,6 @@
       "aiFollowing": "Segueix cada fotograma.",
       "lost": "S'ha perdut l'objecte. Prova una zona amb més detall.",
       "noShape": "Primer dibuixa una màscara de forma o de pinzell.",
-      "title": "Seguiment de màscara",
       "aiFollowPartial": "Segueix una part del clip.",
       "mask": "Màscara",
       "custom": "Personalitzat",
@@ -3392,6 +3433,7 @@
       "search": "Cercar",
       "insertAtPlayhead": "Inserir al capçal de reproducció",
       "overwriteAtPlayhead": "Sobreescriure al capçal de reproducció",
+      "revealInTimeline": "Mostrar a la línia de temps",
       "all": "Tots",
       "unused": "Sense utilitzar",
       "used": "Utilitzat a la línia de temps",
@@ -3479,6 +3521,7 @@
       "name_other": "Seqüència niuada {{count}}"
     },
     "timeline": {
+      "revealInMedia": "Mostrar als mitjans del projecte",
       "addTitle": "Afegir títol",
       "adjustmentLayer": "Capa d'ajust",
       "clearRange": "Esborrar entrada i sortida",
@@ -3488,6 +3531,7 @@
       "duplicate": "Duplicar",
       "fit": "Ajustar",
       "hideBeats": "Amagar els beats",
+      "hideWaveform": "Amaga la forma d'ona",
       "crossfade": "Fosa encadenada",
       "removeCrossfade": "Treure la fosa encadenada",
       "hideTrack": "Amagar la pista",
@@ -3518,6 +3562,7 @@
       "setIn": "Marcar entrada",
       "setOut": "Marcar sortida",
       "showBeats": "Mostrar els beats",
+      "showWaveform": "Mostra la forma d'ona",
       "showTrack": "Mostrar la pista",
       "snapping": "Ajust magnètic",
       "solid": "Color",
@@ -3543,11 +3588,14 @@
       "dragIn": "Arrossega per moure el punt d'entrada",
       "dragOut": "Arrossega per moure el punt de sortida",
       "collapse": "Plegar la línia de temps",
-      "expand": "Desplegar la línia de temps"
+      "expand": "Desplegar la línia de temps",
+      "portraitLayout": "Disseny vertical"
     },
     "titles": {
       "presets": {
+        "bigBold": "Gran i negreta",
         "lowerThird": "Terç inferior",
+        "minimal": "Minimal",
         "title": "Títol"
       },
       "text": "Text"
@@ -3564,8 +3612,12 @@
       "probeFailed_other": "No s'han pogut llegir {{count}} fitxers.",
       "aiMasksFailed": "No s'han pogut actualitzar les màscares d'IA.",
       "reframeFailed": "No s'ha pogut reenquadrar el clip.",
-      "frameFailed": "No s'ha pogut mostrar aquest fotograma.",
-      "needsGpuRenderer": "L'edició de vídeo necessita el renderitzador de GPU."
+      "frameFailed": "No s'ha pogut mostrar aquest fotograma."
+    },
+    "gpuRenderer": {
+      "title": "Edició de vídeo no disponible",
+      "message": "L'edició de vídeo necessita {{setting}}. Activa-ho a {{settings}} › {{category}} i reinicia RapidRAW.",
+      "openSettings": "Obre la configuració"
     },
     "tracking": {
       "backward": "Enrere",
@@ -3601,21 +3653,26 @@
         "fillTip": "Cobreix la superfície i retalla el que sobra",
         "fitTip": "Mostra la capa sencera dins la superfície",
         "stretchTip": "Estira la capa fins a les cantonades de la superfície"
-      }
+      },
+      "area": "Àrea",
+      "motion": "Moviment",
+      "direction": "Direcció"
     },
     "transitions": {
       "blur": "Desenfocament",
       "dipToBlack": "Fosa a negre",
-      "dipToWhite": "Fosa a blanc",
       "dissolve": "Dissolució",
-      "iris": "Iris",
+      "flash": "Flaix",
+      "glitch": "Glitch",
+      "lumaFade": "Fosa de luma",
       "none": "Cap",
       "push": "Empenta",
+      "shake": "Sacsejada",
       "slide": "Lliscament",
       "spin": "Gir",
-      "whip": "Escombrat ràpid",
       "wipe": "Cortineta",
       "zoom": "Zoom",
+      "zoomBlur": "Desenfocament de zoom",
       "fade": "Fosa",
       "pop": "Pop",
       "typewriter": "Màquina d'escriure",
@@ -3686,7 +3743,8 @@
       "noRecent": "Cap projecte recent",
       "removeFromRecent": "Treure dels recents",
       "more": "Més…",
-      "saveAs": "Anomena i desa el projecte"
+      "saveAs": "Anomena i desa el projecte",
+      "fpsMismatch": "Aquest clip va a {{clip}} fps i el projecte a {{project}} fps."
     },
     "proxies": {
       "title": "Intermediaris",
@@ -3721,7 +3779,7 @@
         "custom": "Personalitzat"
       },
       "keyColor": "Color clau",
-      "pickColor": "Agafar de la pantalla",
+      "pickColor": "Agafar de la imatge",
       "tolerance": "Tolerància",
       "softness": "Suavitat",
       "spill": "Vessament"
@@ -3730,7 +3788,6 @@
       "equalizer": "Equalitzador",
       "enhance": "Millorar",
       "off": "Desactivat",
-      "resetEqualizer": "Restablir l'equalitzador",
       "compressorInfo": "Llindar {{threshold}} · Relació {{ratio}}:1"
     },
     "timelapse": {
@@ -3800,6 +3857,17 @@
       "settings": "Configuració del projecte",
       "tracks": "Editar les pistes",
       "project": "Editar el projecte"
+    },
+    "thumbnail": {
+      "title": "Miniatura",
+      "source": "Origen",
+      "firstClip": "Primer clip",
+      "frame": "Fotograma capturat",
+      "fromFrame": "Usa el fotograma com a miniatura",
+      "chooseImage": "Tria una imatge…",
+      "reset": "Restableix la miniatura",
+      "failed": "No s’ha pogut establir la miniatura.",
+      "imageFiles": "Imatges"
     }
   }
 }

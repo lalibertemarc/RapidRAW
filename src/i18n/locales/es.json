@@ -152,7 +152,6 @@
       "aiUpscale": "RapidRes 2x",
       "aiUpscaleDetail": "Detalle",
       "blueYellow": "Azul/Amarillo",
-      "capture": "Captura",
       "centre": "Centro",
       "chromaticAberration": "Aberración cromática",
       "clarity": "Claridad",
@@ -245,6 +244,7 @@
       "roundness": "Redondez",
       "size": "Tamaño",
       "spatial": "Espacial",
+      "needsFootage": "Las capas de ajuste no tienen profundidad. Añádelo al vídeo de debajo.",
       "vignette": "Viñeteado",
       "motionBlurShutter": "Ángulo de obturación",
       "analyzingClip": "Analizando clip",
@@ -415,6 +415,7 @@
       "denoise_many": "Reducir ruido",
       "denoise_other": "Reducir ruido",
       "duplicateImage": "Duplicar imagen",
+      "duplicateProject": "Duplicar proyecto",
       "enable": "Activar",
       "exportImage_one": "Exportar imagen",
       "exportImage_many": "Exportar {{count}} imágenes",
@@ -1268,7 +1269,7 @@
       "advanced": "Avanzado",
       "destination": "Destino",
       "fileNaming": "Nomenclatura de archivos",
-      "fileSettings": "Ajustes de archivo",
+      "format": "Formato",
       "imageSizing": "Tamaño de imagen",
       "metadata": "Metadatos",
       "watermark": "Marca de agua"
@@ -1434,12 +1435,9 @@
       "addTagPlaceholder": "Añadir etiqueta...",
       "altCullingPreviewHighRes": "Vista previa de selección en alta resolución",
       "altThumbnailLoading": "Cargando miniatura",
-      "aperture": "Apertura",
       "cameraSettings": "Ajustes de cámara",
       "colorLabel": "Etiqueta de color",
       "dimensions": "Dimensiones",
-      "focalLength": "Distancia focal",
-      "iso": "ISO",
       "metadata": "Metadatos",
       "noMetadataAvailable": "No hay metadatos disponibles",
       "none": "Ninguno",
@@ -1447,7 +1445,6 @@
       "rateAndLabel": "Puntuar y Etiquetar",
       "rating": "Puntuación",
       "selectImagesToCompare": "Selecciona imágenes para comparar",
-      "shutterSpeed": "Velocidad de obturación",
       "syncZoomAndPan": "Sincronizar zoom y desplazamiento",
       "tags": "Etiquetas",
       "toggleFit": "Alternar 1:1 / Ajustar",
@@ -1598,10 +1595,6 @@
       "imagesCount_other": "{{count}} imágenes",
       "immichPlaceholder": "Almacenado en Immich — no descargado",
       "rejected": "Rechazada",
-      "tooltipAperture": "Apertura",
-      "tooltipFocalLength": "Distancia focal",
-      "tooltipIso": "ISO",
-      "tooltipShutterSpeed": "Velocidad de obturación",
       "tooltipVirtualCopy": "Copia virtual"
     },
     "jobs": {
@@ -1634,6 +1627,12 @@
       "rate": "{{size}}/s",
       "remaining": "quedan {{time}}",
       "cancelDownload": "Cancelar descarga"
+    },
+    "opened": {
+      "title": "Archivos abiertos",
+      "skipped_one": "No se pudo abrir {{count}} archivo",
+      "skipped_many": "No se pudieron abrir {{count}} archivos",
+      "skipped_other": "No se pudieron abrir {{count}} archivos"
     },
     "reject": {
       "deleteConfirm": "Eliminar rechazadas",
@@ -1841,34 +1840,62 @@
     },
     "culling": {
       "actionDelete": "Mover a la papelera",
-      "actionRateZero": "Establecer puntuación a 1 estrella",
+      "actionRateOne": "Establecer puntuación a 1 estrella",
       "actionReject": "Marcar como rechazada",
-      "applyButton_one": "Aplicar a {{count}} imagen",
       "applyButton_many": "Aplicar a {{count}} imágenes",
+      "applyButton_one": "Aplicar a {{count}} imagen",
       "applyButton_other": "Aplicar a {{count}} imágenes",
-      "bestImage": "Mejor imagen",
+      "bestImage": "Mejor",
+      "blurLevels": {
+        "high": "También marca fotos ligeramente suaves",
+        "low": "Solo fotos claramente borrosas",
+        "medium": "Fotos borrosas y desenfocadas"
+      },
       "blurryImagesTab": "Imágenes borrosas",
-      "blurThreshold": "Umbral de desenfoque",
-      "blurThresholdDesc": "Marca las imágenes con una puntuación de nitidez inferior al umbral",
       "cancel": "Cancelar",
       "close": "Cerrar",
+      "closedEyesTab": "Ojos cerrados",
       "cullingFailed": "Cribado fallido",
       "cullingSuggestions": "Sugerencias de cribado",
+      "detectClosedEyes": "Marcar ojos cerrados",
+      "detectClosedEyesDesc": "Encuentra fotos en las que alguien parpadeó. Usa el modelo de IA de rostros, por lo que la selección tarda más.",
       "done": "Hecho",
-      "duplicatesHeader": "Duplicados ({{count}})",
-      "duplicatesHeader_one": "Duplicados ({{count}})",
-      "duplicatesHeader_many": "Duplicados ({{count}})",
-      "duplicatesHeader_other": "Duplicados ({{count}})",
+      "downloadingModel": "Descargando el modelo de IA de rostros…",
+      "eyesClosed": "Ojos cerrados",
+      "failedNote_many": "{{count}} fotos no se pudieron analizar y se omitieron.",
+      "failedNote_one": "{{count}} foto no se pudo analizar y se omitió.",
+      "failedNote_other": "{{count}} fotos no se pudieron analizar y se omitieron.",
       "filterBlurry": "Filtrar imágenes borrosas",
-      "groupHeader": "Grupo {{index}}",
+      "filterBlurryDesc": "Encuentra fotos en las que nada está enfocado.",
+      "groupHeader_many": "Grupo {{index}} · {{count}} fotos",
+      "groupHeader_one": "Grupo {{index}} · {{count}} foto",
+      "groupHeader_other": "Grupo {{index}} · {{count}} fotos",
       "groupSimilar": "Agrupar imágenes similares",
-      "noIssuesDesc": "Todas las imágenes parecen ser únicas y nítidas.",
+      "groupSimilarDesc": "Agrupa ráfagas y tomas repetidas del mismo momento y elige la mejor.",
+      "noIssuesDesc": "Nada que limpiar: no hay duplicados, fotos borrosas ni ojos cerrados.",
       "noIssuesFound": "¡No se encontraron problemas!",
+      "progressCount": "{{current}} de {{total}}",
+      "protected": "Valorada o elegida",
+      "protectedNote": "Las fotos elegidas y las valoradas con 2 o más estrellas nunca se sugieren para eliminar.",
       "score": "Puntuación: {{score}}",
+      "selectionHint": "Las fotos atenuadas se quitarán. Haz clic en una foto para conservarla o quitarla.",
+      "sensitivity": {
+        "high": "Alta",
+        "low": "Baja",
+        "medium": "Media"
+      },
       "sharpness": "Nitidez: {{sharpness}}",
       "similarGroupsTab": "Grupos similares",
-      "similarityThreshold": "Umbral de similitud",
-      "similarityThresholdDesc": "Un umbral bajo solo agrupa duplicados exactos, uno alto también agrupa casi duplicados",
+      "similarityLevels": {
+        "high": "También agrupa tomas con pequeños cambios de encuadre",
+        "low": "Solo tomas casi idénticas",
+        "medium": "Tomas del mismo momento"
+      },
+      "stage": {
+        "analyzing": "Analizando fotos…",
+        "grouping": "Agrupando fotos similares…",
+        "preparing": "Preparando la detección de rostros…"
+      },
       "startCulling": "Iniciar cribado",
       "starting": "Iniciando...",
       "title": "Cribar imágenes"
@@ -2048,6 +2075,7 @@
         "buttonText": "Texto de botones",
         "cardActive": "Elemento activo",
         "hover": "Resaltado al pasar",
+        "menuHover": "Resaltado del menú",
         "surface": "Superficie",
         "textPrimary": "Texto principal",
         "textSecondary": "Texto secundario"
@@ -2146,8 +2174,7 @@
       },
       "title": "Controles del ratón",
       "zoom": "Multiplicador de velocidad de zoom",
-      "zoomClick": "Zoom de foto al 100%",
-      "zoomClickDesc": "Zoom al 100% al hacer clic",
+      "zoomClick": "Zoom al 100% al hacer clic",
       "zoomClickInfo": "Al hacer clic en la foto se amplía directamente al 100% para comprobar la nitidez y el ruido. Si está desactivado, el clic amplía gradualmente.",
       "zoomDesc": "Velocidad del zoom del lienzo con la rueda o al pellizcar."
     },
@@ -2249,14 +2276,8 @@
     "general": {
       "createXmp": "Crear archivos XMP faltantes",
       "createXmpDesc": "Escribe un archivo XMP para las fotos que no lo tienen, para que otras aplicaciones vean tus valoraciones, etiquetas de color y etiquetas.",
-      "createXmpMissing": "Crear XMP si falta",
       "displayEditIcon": "Mostrar icono de edición",
       "displayEditIconDesc": "Marca las fotos editadas con un icono en la biblioteca.",
-      "enableFocusMode": "Activar modo de enfoque",
-      "enableNeutralGreyCanvas": "Activar fondo gris neutro",
-      "enableOsTitlebar": "Activar barra de título del SO",
-      "enableToolFocusMode": "Activar modo de enfoque de herramientas",
-      "enableXmpSync": "Activar sincronización XMP",
       "focusMode": "Modo de enfoque",
       "focusModeDesc": "Cierra los demás paneles cuando abres uno.",
       "folderImageCounts": "Recuentos de imágenes en carpetas",
@@ -2270,7 +2291,6 @@
       "neutralGreyCanvas": "Lienzo gris neutro",
       "neutralGreyCanvasDesc": "Muestra las fotos sobre gris neutro para juzgar el color y la exposición, sea cual sea el tema.",
       "poppins": "Poppins",
-      "showImageCounts": "Mostrar recuentos de imágenes",
       "system": "Predeterminado del sistema",
       "theme": "Tema",
       "themeDesc": "Colores de la interfaz.",
@@ -2283,8 +2303,7 @@
       "uiScaleDesc": "Independiente del escalado de pantalla del sistema. Los tamaños compactos muestran más en pantallas pequeñas.",
       "uiScaleLarge": "Grande",
       "xmpSync": "Sincronización de metadatos XMP",
-      "xmpSyncDesc": "Sincroniza puntuaciones, etiquetas de color y etiquetas con archivos sidecar XMP.",
-      "showEditIcon": "Mostrar en miniaturas editadas"
+      "xmpSyncDesc": "Sincroniza puntuaciones, etiquetas de color y etiquetas con archivos sidecar XMP."
     },
     "keybinds": {
       "actions": {
@@ -2463,6 +2482,7 @@
           "title": "Sin IA"
         },
         "cloud": {
+          "description": "Ejecuta las ediciones generativas en los servidores de RapidRAW, con una suscripción. Los mismos resultados que el autoalojamiento sin configuración ni una GPU potente. Además, apoya el proyecto.",
           "signedIn": {
             "active": "Suscripción en la nube Activa",
             "inactive": "Sin suscripción activa",
@@ -2482,24 +2502,22 @@
             "retry": "Reintentar conexión",
             "unsupported": "El inicio de sesión en la nube actualmente solo está disponible en escritorio."
           },
-          "title": "Servicio en la nube",
-          "tooltip": "Ejecuta las ediciones generativas en los servidores de RapidRAW, con una suscripción. Los mismos resultados que el autoalojamiento sin configuración ni una GPU potente. Además, apoya el proyecto."
+          "title": "Servicio en la nube"
         },
         "connector": {
           "address": "Dirección de AI Connector",
           "addressDesc": "Dirección y puerto de tu AI Connector en ejecución.",
+          "description": "Usa tu propio servidor ComfyUI para ediciones generativas y flujos de trabajo personalizados. Gratis, pero requiere una GPU capaz y ComfyUI en ejecución.",
           "failed": "Conexión fallida.",
           "success": "¡Conexión exitosa!",
           "test": "Probar",
           "testing": "Probando...",
-          "title": "Autoalojado (RapidRAW AI Connector)",
-          "tooltip": "Usa tu propio servidor ComfyUI para ediciones generativas y flujos de trabajo personalizados. Gratis, pero requiere una GPU capaz y ComfyUI en ejecución."
+          "title": "Autoalojado (RapidRAW AI Connector)"
         },
         "cpu": {
           "description": "Ejecuta máscaras, etiquetado y reemplazo generativo simple en este equipo.",
           "gpuAcceleration": "Aceleración por GPU",
           "gpuAccelerationDesc": "Ejecuta la reducción de ruido, las máscaras, los mapas de profundidad y el etiquetado en la tarjeta gráfica. Desactívala si las funciones de IA fallan o dan resultados incorrectos.",
-          "gpuAccelerationLabel": "Usar la GPU para los modelos de IA",
           "title": "IA integrada"
         },
         "description": "Elige dónde se ejecutan las funciones de IA.",
@@ -2511,9 +2529,8 @@
         },
         "title": "IA Generativa"
       },
-      "alwaysDecodeRaw": "Decodificar RAW siempre",
+      "alwaysDecodeRaw": "Decodificar RAW siempre para miniaturas",
       "alwaysDecodeRawDesc": "Decodifica los archivos RAW para las miniaturas en lugar de usar el JPEG incrustado. Actívalo si las miniaturas difieren de la foto abierta.",
-      "alwaysDecodeRawLabel": "Decodificar RAW siempre para miniaturas",
       "backend": "Backend de procesamiento",
       "backendDesc": "La API de gráficos usada para el procesamiento. Mantén Auto salvo que otra solucione bloqueos.",
       "backendFallback": "{{failed}} falló al iniciarse en esta GPU, así que por ahora se usa {{using}}.",
@@ -2549,20 +2566,18 @@
         "addCamera": "Añadir cámara…",
         "applyToNonRaw": "Aplicar también a archivos no RAW",
         "applyToNonRawDesc": "Incluye JPEG, TIFF y PNG. Los JPEG de cámara suelen estar ya procesados, así que los valores predeterminados pueden ser excesivos.",
-        "autoLensCorrection": "Corrección automática de lente",
         "autoLensCorrectionDesc": "Corrige la distorsión, la aberración cromática y el viñeteado con el perfil de lente de los metadatos de cada foto.",
         "cameraDefaults": "Valores predeterminados por cámara",
         "cameraDefaultsDesc": "Las fotos de estas cámaras usan su propio ajuste preestablecido; las demás cámaras usan el predeterminado.",
         "cameraPresetMissing": "El ajuste preestablecido elegido se eliminó, así que esta cámara usa el predeterminado.",
         "description": "Con valores predeterminados, las miniaturas RAW se renderizan en lugar de usar las vistas previas incrustadas, por lo que al principio cargan más despacio.",
-        "lensCorrection": "Corrección de lente",
+        "lensCorrection": "Corrección automática de lente",
         "noCamerasFound": "No se encontraron otras cámaras en la carpeta abierta.",
         "noPreset": "Ninguno (neutro)",
         "preset": "Ajuste preestablecido predeterminado",
         "presetMissing": "El ajuste preestablecido elegido se eliminó, así que las fotos sin editar usan valores neutros.",
         "removeCamera": "Quitar cámara",
         "sameAsAllCameras": "Igual que todas las cámaras",
-        "scope": "Se aplica a",
         "sliderReset": "Restablecer controles deslizantes",
         "sliderResetDefaults": "Ajustes predeterminados",
         "sliderResetDesc": "El valor al que vuelve un control deslizante con doble clic o en la edición rápida. Los controles de máscara siempre vuelven a su valor neutro.",
@@ -2589,7 +2604,6 @@
         "remove": "Quitar",
         "title": "Editar en"
       },
-      "enableLivePreviews": "Activar vistas previas en vivo",
       "ffmpeg": "FFmpeg",
       "ffmpegDesc": "Decodifica y codifica vídeo y audio. RapidRAW incluye su propia copia.",
       "ffmpegBundledDesc": "Los vídeos usan FFmpeg {{version}} integrado.",
@@ -2611,7 +2625,6 @@
       "images": "Imágenes",
       "linuxCompat": "Modo de compatibilidad de Linux",
       "linuxCompatDesc": "Evita errores de controladores de GPU que dejan la ventana en blanco. Nvidia en X11 ya lo recibe automáticamente.",
-      "linuxCompatLabel": "Activar modo de compatibilidad",
       "livePreviewQuality": "Calidad de vista previa en vivo",
       "livePreviewQualityDesc": "Resolución y compresión al arrastrar los controles deslizantes. El modo Rendimiento responde mejor.",
       "livePreviews": "Vistas previas interactivas en vivo",
@@ -2622,7 +2635,6 @@
         "dynamic": "Dinámico",
         "static": "Resolución fija"
       },
-      "nativeDpi": "Renderizar en DPI nativo",
       "preprocessing": {
         "appleRaw9": "Motor Apple RAW 9",
         "appleRaw9Desc": "Decodifica con Core Image de Apple, que reduce el ruido en el Neural Engine pero es más lento. Requiere macOS 27 y una cámara compatible; los demás archivos usan el decodificador integrado.",
@@ -2632,32 +2644,20 @@
         "baselineExposureAmount": "Cantidad base",
         "baselineExposureAmountDesc": "Exposición añadida a los archivos RAW. darktable usa +0,7 EV.",
         "baselineExposureDesc": "Aclara los archivos RAW en una cantidad fija, o según la etiqueta DNG BaselineExposure si existe.",
+        "captureSharpening": "Enfoque de captura",
+        "captureSharpeningDesc": "Recupera el detalle fino perdido por el objetivo, el sensor y el demosaico en archivos RAW.",
         "colorNr": "Reducción base del ruido de color",
         "colorNrDesc": "Elimina el ruido de color al principio del procesado RAW.",
         "defaultNonRawTonemapper": "Mapeador de tonos predeterminado no RAW",
         "defaultNonRawTonemapperDesc": "Mapeador de tonos para todas las imágenes que no son RAW.",
         "defaultRawTonemapper": "Mapeador de tonos predeterminado RAW",
         "defaultRawTonemapperDesc": "Mapeador de tonos para todos los archivos RAW.",
-        "enableAppleRaw9": "Usar Apple RAW 9 para archivos RAW",
-        "enableBaselineExposure": "Aplicar exposición base a los archivos RAW",
-        "enableHighlightPreservation": "Compensar los modos de protección de altas luces de la cámara",
-        "enableHotPixels": "Eliminar píxeles calientes y muertos",
-        "enablePreprocessingNonRaws": "Activar para no RAW",
-        "enableTonemapperOverride": "Activar anulación del mapeador de tonos",
         "highlightPreservation": "Compensación de protección de altas luces",
         "highlightPreservationDesc": "Restaura la exposición reducida por modos como Fujifilm DR200/DR400 o D-Lighting activo de Nikon.",
         "highlightRecovery": "Recuperación de altas luces RAW",
         "highlightRecoveryDesc": "Controla cuánto detalle se recupera de las luces recortadas en los archivos RAW. Valores más altos recuperan más detalle pero pueden introducir artefactos morados.",
         "hotPixels": "Eliminación de píxeles calientes",
         "hotPixelsDesc": "Corrige los píxeles calientes, atascados y muertos del sensor en archivos RAW. Solo se sustituyen píxeles aislados, por lo que las estrellas se conservan.",
-        "linearOptions": {
-          "auto": "Auto",
-          "gamma": "Aplicar Gamma",
-          "gamma_skip_calib": "Aplicar Gamma y Omitir calibración",
-          "skip_calib": "Omitir calibración"
-        },
-        "linearRaw": "Procesamiento Linear RAW",
-        "linearRawDesc": "Corrige dominantes de color o un tinte rosa en algunos archivos DNG.",
         "title": "Preprocesamiento de imágenes",
         "tonemapperOptions": {
           "agx": "AgX",
@@ -2697,7 +2697,6 @@
       "wgpuDescAndroid": "No disponible en Android.",
       "wgpuDescLinuxExperimental": "Experimental en Linux y puede ser inestable.",
       "wgpuDescLinuxX11": "No disponible en X11.",
-      "wgpuLabel": "Activar renderizado directo WGPU",
       "workerThreads": "Hilos de trabajo para miniaturas",
       "workerThreadsDesc": "Más hilos cargan las carpetas más rápido, pero usan más CPU y RAM.",
       "wgpuDesc": "Dibuja la vista previa directamente en la GPU en lugar de a través de la webview, para vistas previas en vivo más rápidas."
@@ -2710,7 +2709,6 @@
       "aiTagging": "Etiquetado por IA",
       "aiTaggingDesc": "Etiqueta las fotos con un modelo CLIP local para la búsqueda. Descarga el modelo y ralentiza la navegación por carpetas.",
       "amount": "Cantidad",
-      "automaticAiTagging": "Etiquetado automático por IA",
       "clearCustomTooltip": "Borrar lista de etiquetas de IA",
       "clearShortcutsTooltip": "Borrar atajos de etiquetado",
       "customList": "Lista de etiquetas de IA personalizada",
@@ -2896,6 +2894,7 @@
       "importFailed": "Error al importar LUTs",
       "intensity": "Intensidad",
       "label": "LUT",
+      "cameraLut": "Convierte material log. Selecciónalo en «Log de cámara».",
       "removeLut": "Eliminar LUT",
       "select": "Seleccionar",
       "selectLutFile": "Seleccionar un archivo LUT",
@@ -2942,16 +2941,17 @@
         "offline": "Sin conexión a Internet.",
         "missingFolder": "Falta la carpeta."
       }
+    },
+    "toolbar": {
+      "more": "Más"
     }
   },
   "video": {
     "captions": {
       "add": "Añadir",
-      "backdrop": "Recuadro",
       "bold": "Negrita",
       "color": "Color",
       "delete": "Eliminar subtítulo",
-      "downloading": "Descargando modelo… {{percent}}%",
       "editText": "Editar texto",
       "empty": "Aún no hay subtítulos.",
       "exportSrt": "Exportar SRT",
@@ -2980,7 +2980,31 @@
       "replaceMessage_other": "Se reemplazarán los {{count}} subtítulos existentes.",
       "replace": "Reemplazar",
       "append": "Añadir",
-      "files": "Archivos de subtítulos"
+      "splitAtPlayhead": "Dividir en el cabezal",
+      "mergeSelected": "Combinar selección",
+      "deleteSelected": "Eliminar selección",
+      "selectAll": "Seleccionar todos los subtítulos",
+      "copyText": "Copiar texto",
+      "textCopied": "Texto de los subtítulos copiado.",
+      "copyFailed": "No se pudo copiar el texto de los subtítulos.",
+      "deleteAll": "Eliminar todos los subtítulos",
+      "deleteAllConfirm": "Eliminar todo",
+      "deleteAllMessage": "Se eliminarán todos los subtítulos.",
+      "speech": "Voz a texto",
+      "lengthLabel": "Longitud",
+      "length": {
+        "lines": "Dos líneas",
+        "line": "Una línea",
+        "short": "Corto"
+      },
+      "removeFillers": "Quitar muletillas",
+      "removeFillersHint": "Omite vacilaciones como «em», «ehm» o «mmm».",
+      "highlight": "Resaltar la palabra hablada",
+      "highlightColor": "Color de resaltado",
+      "highlightBold": "Resaltado en negrita",
+      "transcript": "Transcripción",
+      "followClips": "Seguir los clips",
+      "stopFollowing": "Dejar de seguir los clips"
     },
     "clip": {
       "mute": "Silenciar",
@@ -3023,6 +3047,7 @@
       "exported_one": "{{count}} vídeo exportado",
       "exported_many": "{{count}} vídeos exportados",
       "exported_other": "{{count}} vídeos exportados",
+      "h264Limit": "H.264 llega hasta {{size}} px, así que esta exportación se reduce. Elige HEVC para el tamaño completo.",
       "hardwareEncoding": "Codificación por GPU",
       "mixedNote_one": "{{count}} vídeo se exporta por separado.",
       "mixedNote_many": "{{count}} vídeos se exportan por separado.",
@@ -3102,6 +3127,7 @@
       "kbps": "{{value}} kbps",
       "fps": "{{fps}} fps",
       "originalRate": "Original ({{fps}} fps)",
+      "originalSize": "Original ({{width}} × {{height}})",
       "proResQuality": {
         "high": "422 HQ",
         "medium": "422",
@@ -3182,8 +3208,14 @@
       "detachAudio": "Separar audio",
       "direction": "Dirección",
       "directions": {
+        "bright": "Luces primero",
+        "clockwise": "Sentido horario",
+        "counterClockwise": "Sentido antihorario",
+        "dark": "Sombras primero",
         "down": "Abajo",
+        "in": "Acercar",
         "left": "Izquierda",
+        "out": "Alejar",
         "right": "Derecha",
         "up": "Arriba"
       },
@@ -3274,6 +3306,8 @@
       "matteNoSource": "No hay nada en la pista superior.",
       "frameInterpolation": "Interpolación de fotogramas",
       "cameraLogDetected": "{{name}} (detectado)",
+      "mixed": "Mixto",
+      "detachMuted": "Activa el sonido del clip para separar su audio.",
       "cornerPin": "Fijar esquinas",
       "views": {
         "video": "Vídeo",
@@ -3286,7 +3320,14 @@
       "cornerRadius": "Radio de las esquinas",
       "captionCount_one": "{{count}} subtítulo seleccionado",
       "captionCount_many": "{{count}} subtítulos seleccionados",
-      "captionCount_other": "{{count}} subtítulos seleccionados"
+      "captionCount_other": "{{count}} subtítulos seleccionados",
+      "codec": "Códec",
+      "textCase": {
+        "none": "Original",
+        "upper": "Mayúsculas",
+        "lower": "Minúsculas"
+      },
+      "backdropOpacity": "Opacidad del recuadro"
     },
     "jobs": {
       "cancel": "Cancelar",
@@ -3318,6 +3359,7 @@
       "deleteAll": "Eliminar todos los fotogramas clave",
       "allValues": "Todos los valores",
       "transform": "Fotogramas clave de transformación",
+      "equalizer": "Fotogramas clave del ecualizador",
       "ease": {
         "linear": "Lineal",
         "easeIn": "Entrada suave",
@@ -3353,7 +3395,6 @@
       "aiFollowing": "Sigue cada fotograma.",
       "lost": "Se perdió el objeto. Prueba con una zona con más detalle.",
       "noShape": "Dibuja primero una máscara de forma o de pincel.",
-      "title": "Seguimiento de máscara",
       "aiFollowPartial": "Sigue parte del clip.",
       "mask": "Máscara",
       "custom": "Personalizado",
@@ -3392,6 +3433,7 @@
       "search": "Buscar",
       "insertAtPlayhead": "Insertar en el cabezal de reproducción",
       "overwriteAtPlayhead": "Sobrescribir en el cabezal de reproducción",
+      "revealInTimeline": "Mostrar en la línea de tiempo",
       "all": "Todos",
       "unused": "Sin usar",
       "used": "Usado en la línea de tiempo",
@@ -3479,6 +3521,7 @@
       "name_other": "Secuencia anidada {{count}}"
     },
     "timeline": {
+      "revealInMedia": "Mostrar en los medios del proyecto",
       "addTitle": "Añadir título",
       "adjustmentLayer": "Capa de ajuste",
       "clearRange": "Borrar entrada y salida",
@@ -3488,6 +3531,7 @@
       "duplicate": "Duplicar",
       "fit": "Ajustar",
       "hideBeats": "Ocultar beats",
+      "hideWaveform": "Ocultar forma de onda",
       "crossfade": "Fundido cruzado",
       "removeCrossfade": "Quitar fundido cruzado",
       "hideTrack": "Ocultar pista",
@@ -3518,6 +3562,7 @@
       "setIn": "Marcar entrada",
       "setOut": "Marcar salida",
       "showBeats": "Mostrar beats",
+      "showWaveform": "Mostrar forma de onda",
       "showTrack": "Mostrar pista",
       "snapping": "Ajuste magnético",
       "solid": "Color",
@@ -3543,11 +3588,14 @@
       "dragIn": "Arrastra para mover el punto de entrada",
       "dragOut": "Arrastra para mover el punto de salida",
       "collapse": "Contraer línea de tiempo",
-      "expand": "Expandir línea de tiempo"
+      "expand": "Expandir línea de tiempo",
+      "portraitLayout": "Diseño vertical"
     },
     "titles": {
       "presets": {
+        "bigBold": "Grande y negrita",
         "lowerThird": "Tercio inferior",
+        "minimal": "Minimalista",
         "title": "Título"
       },
       "text": "Texto"
@@ -3564,8 +3612,12 @@
       "probeFailed_other": "No se pudieron leer {{count}} archivos.",
       "aiMasksFailed": "No se pudieron actualizar las máscaras de IA.",
       "reframeFailed": "No se pudo reencuadrar el clip.",
-      "frameFailed": "No se pudo mostrar este fotograma.",
-      "needsGpuRenderer": "La edición de vídeo requiere el renderizador de GPU."
+      "frameFailed": "No se pudo mostrar este fotograma."
+    },
+    "gpuRenderer": {
+      "title": "Edición de vídeo no disponible",
+      "message": "La edición de vídeo necesita {{setting}}. Actívalo en {{settings}} › {{category}} y reinicia RapidRAW.",
+      "openSettings": "Abrir ajustes"
     },
     "tracking": {
       "backward": "Atrás",
@@ -3601,21 +3653,26 @@
         "fillTip": "Cubre la superficie y recorta lo que sobra",
         "fitTip": "Muestra la capa entera dentro de la superficie",
         "stretchTip": "Estira la capa hasta las esquinas de la superficie"
-      }
+      },
+      "area": "Área",
+      "motion": "Movimiento",
+      "direction": "Dirección"
     },
     "transitions": {
       "blur": "Desenfoque",
       "dipToBlack": "Fundido a negro",
-      "dipToWhite": "Fundido a blanco",
       "dissolve": "Disolución",
-      "iris": "Iris",
+      "flash": "Destello",
+      "glitch": "Glitch",
+      "lumaFade": "Fundido de luma",
       "none": "Ninguna",
       "push": "Empujar",
+      "shake": "Sacudida",
       "slide": "Deslizar",
       "spin": "Giro",
-      "whip": "Barrido rápido",
       "wipe": "Cortinilla",
       "zoom": "Zoom",
+      "zoomBlur": "Desenfoque de zoom",
       "fade": "Fundido",
       "pop": "Pop",
       "typewriter": "Máquina de escribir",
@@ -3686,7 +3743,8 @@
       "noRecent": "Sin proyectos recientes",
       "removeFromRecent": "Quitar de recientes",
       "more": "Más…",
-      "saveAs": "Guardar proyecto como"
+      "saveAs": "Guardar proyecto como",
+      "fpsMismatch": "Este clip va a {{clip}} fps y el proyecto a {{project}} fps."
     },
     "proxies": {
       "title": "Proxies",
@@ -3721,7 +3779,7 @@
         "custom": "Personalizado"
       },
       "keyColor": "Color clave",
-      "pickColor": "Tomar de la pantalla",
+      "pickColor": "Tomar de la imagen",
       "tolerance": "Tolerancia",
       "softness": "Suavidad",
       "spill": "Derrame"
@@ -3730,7 +3788,6 @@
       "equalizer": "Ecualizador",
       "enhance": "Mejorar",
       "off": "Desactivado",
-      "resetEqualizer": "Restablecer ecualizador",
       "compressorInfo": "Umbral {{threshold}} · Relación {{ratio}}:1"
     },
     "timelapse": {
@@ -3800,6 +3857,17 @@
       "settings": "Ajustes del proyecto",
       "tracks": "Editar pistas",
       "project": "Editar proyecto"
+    },
+    "thumbnail": {
+      "title": "Miniatura",
+      "source": "Origen",
+      "firstClip": "Primer clip",
+      "frame": "Fotograma capturado",
+      "fromFrame": "Usar fotograma como miniatura",
+      "chooseImage": "Elegir imagen…",
+      "reset": "Restablecer miniatura",
+      "failed": "No se pudo establecer la miniatura.",
+      "imageFiles": "Imágenes"
     }
   }
 }

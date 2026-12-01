@@ -123,7 +123,7 @@ export default function DefaultAdjustmentsSettings({ appSettings, onSettingsChan
     <div className="space-y-8">
       <SettingItem
         label={t('settings.processing.defaultAdjustments.preset')}
-        tooltip={t('settings.processing.defaultAdjustments.presetTooltip')}
+        description={t('settings.processing.defaultAdjustments.presetTooltip')}
         status={presetMissing ? t('settings.processing.defaultAdjustments.presetMissing') : null}
       >
         <Dropdown
@@ -135,32 +135,32 @@ export default function DefaultAdjustmentsSettings({ appSettings, onSettingsChan
       </SettingItem>
 
       <SettingItem
+        inline
         label={t('settings.processing.defaultAdjustments.lensCorrection')}
-        tooltip={t('settings.processing.defaultAdjustments.autoLensCorrectionDesc')}
+        description={t('settings.processing.defaultAdjustments.autoLensCorrectionDesc')}
       >
         <Switch
           checked={developDefaults.autoLensCorrection ?? false}
           id="default-auto-lens-correction-toggle"
-          label={t('settings.processing.defaultAdjustments.autoLensCorrection')}
           onChange={(checked) => update({ autoLensCorrection: checked })}
         />
       </SettingItem>
 
       <SettingItem
-        label={t('settings.processing.defaultAdjustments.scope')}
-        tooltip={t('settings.processing.defaultAdjustments.applyToNonRawDesc')}
+        inline
+        label={t('settings.processing.defaultAdjustments.applyToNonRaw')}
+        description={t('settings.processing.defaultAdjustments.applyToNonRawDesc')}
       >
         <Switch
           checked={developDefaults.applyToNonRaw ?? false}
           id="default-adjustments-non-raw-toggle"
-          label={t('settings.processing.defaultAdjustments.applyToNonRaw')}
           onChange={(checked) => update({ applyToNonRaw: checked })}
         />
       </SettingItem>
 
       <SettingItem
         label={t('settings.processing.defaultAdjustments.sliderReset')}
-        tooltip={t('settings.processing.defaultAdjustments.sliderResetDesc')}
+        description={t('settings.processing.defaultAdjustments.sliderResetDesc')}
       >
         <Dropdown
           onChange={(value: SliderResetTarget) =>
@@ -173,8 +173,9 @@ export default function DefaultAdjustmentsSettings({ appSettings, onSettingsChan
       </SettingItem>
 
       <SettingItem
+        stacked
         label={t('settings.processing.defaultAdjustments.cameraDefaults')}
-        tooltip={t('settings.processing.defaultAdjustments.cameraDefaultsDesc')}
+        description={t('settings.processing.defaultAdjustments.cameraDefaultsDesc')}
       >
         <div className="space-y-3">
           {cameraRules.map((rule, index) => (

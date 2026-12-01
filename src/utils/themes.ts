@@ -12,6 +12,7 @@ export const THEME_TOKENS = [
   '--app-accent',
   '--app-border-color',
   '--app-hover-color',
+  '--app-menu-hover',
 ] as const;
 
 export type ThemeToken = (typeof THEME_TOKENS)[number];
@@ -113,6 +114,7 @@ export const deriveThemeColors = ({ accent, background, text }: ThemeSeed): Them
   '--app-accent': toCssColor(accent),
   '--app-border-color': mix(background, text, 0.1),
   '--app-hover-color': toCssColor(accent),
+  '--app-menu-hover': mix(background, text, 0.08),
 });
 
 export const getThemeSeed = (colors: ThemeColors): ThemeSeed => ({
@@ -145,6 +147,7 @@ const THEMES: Array<ThemeProps> = [
       '--app-accent': 'rgb(255, 255, 255)',
       '--app-border-color': 'rgb(45, 45, 45)',
       '--app-hover-color': 'rgb(255, 255, 255)',
+      '--app-menu-hover': 'rgb(24, 24, 24)',
     },
   },
   {
@@ -152,16 +155,17 @@ const THEMES: Array<ThemeProps> = [
     group: ThemeGroup.Builtin,
     name: 'settings.themes.light',
     colors: {
-      '--app-bg-primary': 'rgb(245, 245, 245)',
+      '--app-bg-primary': 'rgb(238, 238, 238)',
       '--app-bg-secondary': 'rgb(255, 255, 255)',
-      '--app-surface': 'rgb(241, 241, 241)',
+      '--app-surface': 'rgb(236, 236, 236)',
       '--app-card-active': 'rgb(250, 250, 250)',
       '--app-button-text': 'rgb(255, 255, 255)',
       '--app-text-primary': 'rgb(20, 20, 20)',
-      '--app-text-secondary': 'rgb(108, 108, 108)',
-      '--app-accent': 'rgb(198, 142, 110)',
-      '--app-border-color': 'rgb(224, 224, 224)',
-      '--app-hover-color': 'rgb(198, 142, 110)',
+      '--app-text-secondary': 'rgb(90, 90, 90)',
+      '--app-accent': 'rgb(176, 114, 80)',
+      '--app-border-color': 'rgb(212, 212, 212)',
+      '--app-hover-color': 'rgb(176, 114, 80)',
+      '--app-menu-hover': 'rgb(220, 220, 220)',
     },
   },
   {
@@ -174,11 +178,12 @@ const THEMES: Array<ThemeProps> = [
       '--app-surface': 'rgb(108, 108, 108)',
       '--app-card-active': 'rgb(133, 133, 133)',
       '--app-button-text': 'rgb(45, 45, 45)',
-      '--app-text-primary': 'rgb(240, 240, 240)',
-      '--app-text-secondary': 'rgb(180, 180, 180)',
+      '--app-text-primary': 'rgb(250, 250, 250)',
+      '--app-text-secondary': 'rgb(200, 200, 200)',
       '--app-accent': 'rgb(220, 220, 220)',
       '--app-border-color': 'rgb(138, 138, 138)',
       '--app-hover-color': 'rgb(220, 220, 220)',
+      '--app-menu-hover': 'rgb(124, 124, 124)',
     },
   },
   preset(
@@ -345,9 +350,16 @@ export const THEME_GROUP_ORDER = [
   ThemeGroup.Custom,
 ];
 
+const isColor = (value: unknown) => typeof value === 'string' && parseColor(value) !== null;
+
+const completeThemeColors = (colors: ThemeColors): ThemeColors => ({
+  ...deriveThemeColors(getThemeSeed(colors)),
+  ...colors,
+});
+
 export const getAllThemes = (customThemes: Array<CustomTheme> = []): Array<ThemeProps> => [
   ...THEMES,
-  ...customThemes.map((theme) => ({ ...theme, group: ThemeGroup.Custom })),
+  ...customThemes.map((theme) => ({ ...theme, colors: completeThemeColors(theme.colors), group: ThemeGroup.Custom })),
 ];
 
 export const findTheme = (id: string, customThemes: Array<CustomTheme> = []): ThemeProps => {
@@ -374,10 +386,8 @@ export const resolveTheme = (
 
 export const parseThemeColors = (value: unknown): ThemeColors | null => {
   if (!value || typeof value !== 'object') return null;
-  const source = value as Record<string, unknown>;
-  const isValid = THEME_TOKENS.every((token) => {
-    const color = source[token];
-    return typeof color === 'string' && parseColor(color) !== null;
-  });
-  return isValid ? toHexColors(source as ThemeColors) : null;
+  const source = value as ThemeColors;
+  if (!Object.values(getThemeSeed(source)).every(isColor)) return null;
+  const colors = completeThemeColors(source);
+  return THEME_TOKENS.every((token) => isColor(colors[token])) ? toHexColors(colors) : null;
 };
