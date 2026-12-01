@@ -9727,8 +9727,3 @@ dependencies = [
  "syn 3.0.3",
  "winnow 1.0.4",
 ]
-
-[[patch.unused]]
-name = "rawler"
-version = "0.7.1"
-source = "git+https://github.com/lalibertemarc/RapidRAW-DngLab.git?branch=fix%2Ffuji-compressed-mode-v2#d727b0d16a7cad6a79557e820d6980df9361a730"
